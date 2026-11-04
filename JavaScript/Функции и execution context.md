@@ -5,6 +5,9 @@ related: ["[[Closures]]", "[[This binding]]", "[[Event Loop]]", "[[Symbol и и�
 # Функции и execution context
 
 ## Execution context
+
+📖 [MDN: Stack and execution contexts](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#stack_and_execution_contexts) · [ECMAScript: Execution contexts](https://tc39.es/ecma262/#sec-execution-contexts)
+
 **Execution context** — служебная запись движка о том, что выполняется сейчас: какие имена видны, где искать остальные и чему равен `this`. Создаётся для глобального кода, для каждого **вызова** функции, для ES-модуля и для `eval`.
 
 Состав контекста:
@@ -31,12 +34,18 @@ function outer() {
 ```
 
 ## Когда создаётся контекст
+
+📖 [ECMAScript: Execution contexts](https://tc39.es/ecma262/#sec-execution-contexts)
+
 - **Глобальный** — один раз, при запуске скрипта, до первой строки.
 - **Функции** — в момент **вызова**, а не заранее, и **заново на каждый вызов**: три вызова `f()` — три контекста со своими локальными переменными. При рекурсии на стеке одновременно лежат несколько контекстов одной функции.
 - **Ссылка outer фиксируется раньше вызова — при создании функции.** Функция запоминает окружение, где её написали (внутреннее поле `[[Environment]]`), и новый контекст при вызове берёт outer оттуда. Поэтому scope лексический.
 - **Блок `{ }` с `let`/`const` контекст не создаёт**, только новое Lexical Environment внутри текущего контекста.
 
 ## Call stack — это стек контекстов
+
+📖 [MDN Glossary: Call stack](https://developer.mozilla.org/en-US/docs/Glossary/Call_stack)
+
 В спецификации он так и называется: **execution context stack**. Элемент стека — контекст. «Вызов функции» — это момент, когда наверх кладут новый контекст; отдельной записи «вызов» нет. Строка в панели Call Stack в DevTools — один контекст.
 
 ```js
@@ -79,6 +88,9 @@ function* gen() {
 **Это модель спецификации, а не устройство движка.** V8 хранит машинные фреймы, а маленькую функцию может встроить в вызывающую (inlining), и тогда своего фрейма у неё нет. Стектрейсы движок восстанавливает, так что для понимания модель «стек контекстов» верна.
 
 ## Две фазы
+
+📖 [MDN Glossary: Hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting) · [ECMAScript: FunctionDeclarationInstantiation](https://tc39.es/ecma262/#sec-functiondeclarationinstantiation)
+
 1. **Создание** — регистрация объявлений (hoisting):
    - function declaration — поднимается **целиком**, её можно вызвать до объявления;
    - `var` — поднимается со значением `undefined`;
@@ -86,6 +98,9 @@ function* gen() {
 2. **Выполнение** — код выполняется построчно.
 
 ## Виды функций
+
+📖 [MDN: Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions) · [Defining functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions#defining_functions)
+
 | | свой `this` | `arguments` | `new` | hoisting |
 |---|---|---|---|---|
 | declaration | да | да | да | целиком |

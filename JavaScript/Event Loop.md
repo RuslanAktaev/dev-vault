@@ -4,11 +4,16 @@ related: ["[[Функции и execution context]]", "[[RTK Query]]", "[[Rehydra
 ---
 # Event Loop
 
+📖 [MDN: Execution model — job queue and event loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#job_queue_and_event_loop)
+
 **Определение.** JS выполняет код в **одном потоке** на одном call stack. Асинхронность обеспечивает окружение (браузер или Node): оно выполняет операции и ставит колбэки в очереди. Event Loop берёт их по одной, **когда стек пуст**.
 
 Таймеры, `fetch` и DOM — не часть языка, их даёт среда (Web API в браузере, libuv в Node). Работу делает среда, а в очередь попадает колбэк, когда она готова.
 
 ## Модель (браузер)
+
+📖 [MDN: Tasks vs microtasks](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide#tasks_vs._microtasks) · [HTML spec: Event loops](https://html.spec.whatwg.org/multipage/webappapis.html#event-loops)
+
 1. Выполнить одну **задачу** (macrotask): сам скрипт тоже задача, `setTimeout`, `setInterval`, событие, сетевой колбэк, `MessageChannel`.
 2. Выполнить **все микрозадачи** до опустошения очереди: реакции промисов (`then` / `catch` / `finally`, продолжение после `await`), `queueMicrotask`, `MutationObserver`. Микрозадачи, созданные в процессе, тоже выполняются.
 3. Если пора, **рендер**: `requestAnimationFrame` → style → layout → paint.
@@ -23,6 +28,9 @@ console.log(2);
 ```
 
 ## Промисы и `async` синхронны до первой паузы
+
+📖 [async function: execution order](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function#async_functions_and_execution_order) · [Run-to-completion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#run-to-completion)
+
 - `new Promise(executor)` выполняет `executor` **синхронно**. В очередь микрозадач уходит только реакция (`then`).
 - `async`-функция выполняется синхронно до первого `await`. Всё после `await` идёт микрозадачей.
 - `async`-функция всегда возвращает промис. `throw` внутри превращается в rejected-промис, поэтому `try/catch` вокруг вызова без `await` ошибку не поймает.
@@ -40,6 +48,9 @@ try { await fails(); } catch {}    // поймает
 ```
 
 ## Node.js
+
+📖 [Node.js: Event loop, timers and nextTick](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
+
 Фазы: timers → pending → poll (I/O) → check (`setImmediate`) → close. `process.nextTick` выполняется **раньше** промисов между операциями.
 
 ## Где важно

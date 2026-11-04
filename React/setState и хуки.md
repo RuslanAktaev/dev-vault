@@ -4,9 +4,14 @@ related: ["[[Fiber и реконсиляция]]", "[[Closures]]", "[[Event Loop
 ---
 # setState и хуки
 
+📖 [useState: setState](https://react.dev/reference/react/useState#setstate)
+
 **Определение.** `setState` не рендерит и не вызывает компонент. Он кладёт обновление в очередь хука, помечает файбер и планирует render. Сам хук — объект в связном списке файбера, а вызов `useState()` в компоненте — запрос «дай хук номер N моего файбера».
 
 ## Что происходит при вызове `setState`
+
+📖 [Setting state triggers renders](https://react.dev/learn/state-as-a-snapshot#setting-state-triggers-renders) · [setState caveats](https://react.dev/reference/react/useState#setstate-caveats)
+
 1. Объект-обновление кладётся в `queue` **хука**: объекта в списке `fiber.memoizedState`.
 2. Файбер получает lane (приоритет), у предков до корня ставится `childLanes` — «в поддереве есть работа». Метки нужны, чтобы render дошёл сверху вниз до нужного файбера и пропустил ветки без работы, а не чтобы перерисовать родителей.
 3. Планируется render с учётом приоритетов и батчинга.
@@ -14,6 +19,8 @@ related: ["[[Fiber и реконсиляция]]", "[[Closures]]", "[[Event Loop
 **Eager bailout.** Если других ожидающих обновлений нет, React может сразу сравнить новое значение со старым через `Object.is` и не планировать render вообще. Срабатывает не всегда, полагаться на это нельзя.
 
 ## Когда выполнится render
+
+📖 [React batches state updates](https://react.dev/learn/queueing-a-series-of-state-updates#react-batches-state-updates) · [startTransition](https://react.dev/reference/react/startTransition)
 
 | Откуда обновление | Когда render |
 |---|---|
@@ -24,6 +31,9 @@ related: ["[[Fiber и реконсиляция]]", "[[Closures]]", "[[Event Loop
 **Батчинг** с React 18 автоматический везде, включая `setTimeout`, промисы и нативные обработчики: несколько `setState` подряд дают один render.
 
 ## `count` — константа рендера
+
+📖 [State as a snapshot](https://react.dev/learn/state-as-a-snapshot#rendering-takes-a-snapshot-in-time) · [Updating state based on the previous state](https://react.dev/reference/react/useState#updating-state-based-on-the-previous-state)
+
 Каждый рендер — отдельный вызов функции компонента, и `count` в нём — значение из этого рендера, захваченное замыканием.
 
 ```js
@@ -33,6 +43,9 @@ setCount(c => c + 1); // апдейтер получает актуальное 
 ```
 
 ## Хуки живут в файбере
+
+📖 [Rules of Hooks](https://react.dev/reference/rules/rules-of-hooks) · [State is tied to a position in the tree](https://react.dev/learn/preserving-and-resetting-state#state-is-tied-to-a-position-in-the-tree)
+
 - Вызов `useState()` ничего не хранит, он читает хук по порядковому номеру из файбера.
 - Реальное хранилище — объект хука в связном списке `fiber.memoizedState`: `memoizedState` (значение), `queue` (обновления), `next` (следующий хук).
 - `setState` — диспетчер, привязанный замыканием к конкретному файберу и его очереди. Поэтому его можно передавать куда угодно, и он стабилен между рендерами.

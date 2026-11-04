@@ -4,6 +4,8 @@ related: ["[[Routing]]", "[[App Router и Server Components]]", "[[Deep Links]]"
 ---
 # Expo Router
 
+📖 [Expo Router: Core concepts](https://docs.expo.dev/router/basics/core-concepts/) · [API reference](https://docs.expo.dev/versions/latest/sdk/router/)
+
 Файловый роутер **поверх React Navigation**: папка `app/` (или `src/app/`) превращается в дерево навигаторов, и у каждого экрана появляется URL. Всё следует из трёх идей:
 - **Файл = экран = URL.** `app/explore.tsx` — это экран `/explore`. Конфига маршрутов нет, его заменяет файловая система.
 - **`_layout.tsx` = навигатор.** Оборачивает соседние файлы и подпапки. Тип (`Stack`, `Tabs`, `NativeTabs`, `Slot`) задаёт поведение.
@@ -13,6 +15,8 @@ related: ["[[Routing]]", "[[App Router и Server Components]]", "[[Deep Links]]"
 > React Navigation встроен прямо в `expo-router`: темы (`ThemeProvider`), `useRoute`, `StackRouter` импортируются из `expo-router`, пакеты `@react-navigation/*` напрямую не нужны.
 
 ## Файловые конвенции
+
+📖 [Route notation](https://docs.expo.dev/router/basics/notation/) · [Sitemap](https://docs.expo.dev/router/reference/sitemap/) · [Platform-specific modules](https://docs.expo.dev/router/advanced/platform-specific-modules/) · [API routes](https://docs.expo.dev/router/web/api-routes/)
 
 | Файл в `app/`                 | URL                     | Роль                                                                              |
 | ----------------------------- | ----------------------- | --------------------------------------------------------------------------------- |
@@ -36,6 +40,8 @@ related: ["[[Routing]]", "[[App Router и Server Components]]", "[[Deep Links]]"
 - **Всё, что не экран, держи вне `app/`**: любой `.tsx` там становится маршрутом. Компоненты и хуки — в `components/`, `hooks/`.
 
 ## Layouts и навигаторы
+
+📖 [Navigation layouts](https://docs.expo.dev/router/basics/navigation-layouts/) · [Stack](https://docs.expo.dev/router/advanced/stack/) · [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/)
 
 | Навигатор | Импорт (SDK 57) | Поведение |
 |---|---|---|
@@ -69,6 +75,9 @@ export default function RootLayout() {
 - Заголовок у `Stack`, JS `Tabs` и `Drawer` включён по умолчанию (покажет имя файла). У `NativeTabs` и `Slot` его нет. Вложенный навигатор с заголовком в родителе с заголовком = две полосы.
 
 ### Slot или Stack
+
+📖 [Navigation layouts: Slot](https://docs.expo.dev/router/basics/navigation-layouts/#slot) · [Stacks](https://docs.expo.dev/router/basics/navigation-layouts/#stacks)
+
 Оба на одном `StackRouter`: push, back, dismiss одинаковы. Разница в том, что смонтировано.
 
 | | Slot | Stack |
@@ -80,6 +89,9 @@ export default function RootLayout() {
 `Slot` берут, когда UI навигатора не нужен: корневой layout с провайдерами, веб со своей шапкой, свой навигатор. Не путать с `TabSlot` из `expo-router/ui` (контент активной вкладки у headless-табов).
 
 ### Дерево состояния
+
+📖 [React Navigation: Navigation state](https://reactnavigation.org/docs/navigation-state/) · [Expo Router hooks](https://docs.expo.dev/versions/latest/sdk/router/#hooks)
+
 Состояние навигации одно на приложение, но это **дерево, повторяющее папки**:
 - каждый `_layout` → `{ type: 'stack' | 'tab' | 'drawer', index, routes }`;
 - каждый открытый экран → элемент `routes: { name, params? }`;
@@ -106,11 +118,17 @@ export default function RootLayout() {
 - **`router` один на приложение.** Результат вызова зависит от того, что открыто, а не от места вызова в коде (исключения — `useNavigation()` и относительные пути).
 
 ### Схемы вложенности
+
+📖 [Nesting navigators](https://docs.expo.dev/router/advanced/nesting-navigators/) · [Common navigation patterns](https://docs.expo.dev/router/basics/common-navigation-patterns/#stacks-inside-tabs-nested-navigators)
+
 - **Stack → Tabs.** Детальные экраны и модалки открываются поверх таб-бара и скрывают его. Самая частая.
 - **Tabs → Stack в каждой вкладке.** Детальные внутри вкладки, таб-бар виден, вкладка помнит глубину (как Instagram). Пример: `(tabs)/(home)/_layout.tsx` со своим Stack.
 - **Комбинация.** Корневой Stack для модалок и логина → Tabs → Stack в каждой вкладке.
 
 ### Вкладки и «назад»: backBehavior
+
+📖 [React Navigation: backBehavior](https://reactnavigation.org/docs/bottom-tab-navigator/#backbehavior) · [Router settings: anchor](https://docs.expo.dev/router/advanced/router-settings/#anchor) · [Going back to the tab you came from](https://docs.expo.dev/router/basics/common-navigation-patterns/#going-back-to-the-tab-you-came-from)
+
 Проп навигатора вкладок (`Tabs`, `NativeTabs`, `Drawer`): куда ведёт «назад», когда во вкладке снимать уже нечего.
 
 ```tsx
@@ -132,6 +150,8 @@ export default function RootLayout() {
 - Заметно на Android (системная кнопка), в вебе и при `router.back()`. На iOS системного «назад» у вкладок нет.
 
 ## Навигация: Link и router
+
+📖 [Navigation](https://docs.expo.dev/router/basics/navigation/) · [Stack: custom push behavior](https://docs.expo.dev/router/advanced/stack/#custom-push-behavior) · [React Navigation 7: navigate no longer goes back](https://reactnavigation.org/docs/upgrading-from-6.x/#the-navigate-method-no-longer-goes-back-use-popto-instead)
 
 Декларативно — `<Link href>` (по умолчанию). Императивно — `router.*` после события (сохранение формы, логин, ответ сервера).
 
@@ -185,6 +205,9 @@ const onSave = async () => {
 - **Typed routes** (`experiments.typedRoutes: true`): тип `Href` генерируется из файлов, опечатка в `href` — ошибка TS. Типы генерирует dev-сервер: перед `tsc --noEmit` хотя бы раз запусти `npx expo start`.
 
 ### Вложенные стеки и dismissAll
+
+📖 [Stack: dismissAll](https://docs.expo.dev/router/advanced/stack/#dismissall-action) · [dismissTo](https://docs.expo.dev/router/advanced/stack/#dismissto-action) · [React Navigation: popToTop](https://reactnavigation.org/docs/stack-actions/#poptotop)
+
 Каждый экран принадлежит одному стеку — тому, чей `_layout.tsx` ближе всего. Если в `post/` свой `_layout.tsx` со `Stack`, для корня вся папка `post` — одна карточка («коробка»), а посты лежат во вложенной стопке.
 
 ```text
@@ -207,6 +230,8 @@ root Stack:  [(tabs), post, about]
 
 ### Что вызывает mount
 
+📖 [React Navigation: Navigation lifecycle](https://reactnavigation.org/docs/navigation-lifecycle/) · [useFocusEffect](https://docs.expo.dev/versions/latest/sdk/router/#usefocuseffecteffect-do_not_pass_a_second_prop)
+
 | Действие | Mount |
 |---|---|
 | `push` | всегда |
@@ -218,6 +243,8 @@ root Stack:  [(tabs), post, about]
 Вкладки монтируются один раз при первом открытии, дальше только focus/blur. **Ререндер ≠ mount:** при ререндере `useState` сохраняется, `useEffect(…, [])` не срабатывает.
 
 ## Параметры и хуки
+
+📖 [URL parameters](https://docs.expo.dev/router/reference/url-parameters/) · [Local vs global](https://docs.expo.dev/router/reference/url-parameters/#local-versus-global-url-parameters) · [Typed routes](https://docs.expo.dev/router/reference/typed-routes/)
 
 Параметры — часть URL, поэтому **всегда строки** (или массивы строк). `[id]` и query приходят в один объект.
 
@@ -246,6 +273,9 @@ const postId = Number(id); // число — только явным преоб�
 В параметры кладут **только id и простые флаги**. Данные достают по id из кэша/стора — тогда экран откроется и по deep link.
 
 ## Модалки, защита, anchor, deep links
+
+📖 [Modals](https://docs.expo.dev/router/advanced/modals/) · [Protected routes](https://docs.expo.dev/router/advanced/protected/) · [Router settings: anchor](https://docs.expo.dev/router/advanced/router-settings/#anchor) · [Redirects](https://docs.expo.dev/router/advanced/redirects/) · [Native intent](https://docs.expo.dev/router/advanced/native-intent/) · [Middleware](https://docs.expo.dev/router/web/middleware/)
+
 Всё настраивается в `_layout.tsx`, а не в экранах.
 
 **Модалки** — обычный экран стека с другим `presentation`. Чтобы перекрывала таб-бар, объявляй в **корневом** Stack, а не внутри вкладки. Закрывается `router.back()` / `router.dismiss()`.
@@ -340,6 +370,9 @@ export const unstable_settings = { anchor: '(tabs)' };
 Статический redirect — когда экрана больше нет, а старые ссылки живут в пушах и письмах, или нужен новый адрес без правок экрана. Логика по состоянию — `<Redirect>` или `Protected` (для авторизации лучше `Protected`). Доезжают ли статические `redirects` через OTA без пересборки, не проверено.
 
 ## Тестирование
+
+📖 [Testing with Expo Router](https://docs.expo.dev/router/reference/testing/)
+
 Три уровня: `/_sitemap`, ручные deep links, Jest через `expo-router/testing-library` (роутер в памяти, без симулятора). Нужны `jest-expo`, `jest`, `@testing-library/react-native`, в `package.json` — `"jest": { "preset": "jest-expo" }`.
 
 ```tsx

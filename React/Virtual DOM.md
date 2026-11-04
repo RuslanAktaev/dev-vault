@@ -4,9 +4,14 @@ related: ["[[New Architecture]]", "[[Rehydration]]", "[[App Router и Server Com
 ---
 # Virtual DOM
 
+📖 [Legacy docs: What is the Virtual DOM](https://legacy.reactjs.org/docs/faq-internals.html#what-is-the-virtual-dom)
+
 **Определение.** Virtual DOM — общее название идеи: UI описывается в памяти, новое описание сравнивается с текущим, и в реальный UI вносится минимум изменений. В узком смысле так называют дерево React-элементов. Термин размытый: команда React его почти не использует, а в React Native DOM вообще нет. На собеседовании лучше дать определение идеи и сказать, как она реализована: элементы, Fiber, рендерер.
 
 ## Как работает
+
+📖 [Render and commit](https://react.dev/learn/render-and-commit) · [Reconciliation](https://legacy.reactjs.org/docs/reconciliation.html)
+
 1. **Render phase** — вызываются компоненты, получается новое дерево элементов. Фаза должна быть **чистой**: без побочных эффектов. Её можно прервать, отложить или выполнить повторно.
 2. **Reconciliation** — сравнение новых элементов с **текущим деревом файберов** (старые элементы React не хранит) за O(n) по эвристикам:
    - другой тип элемента → поддерево размонтируется и монтируется заново (state теряется);
@@ -17,6 +22,9 @@ related: ["[[New Architecture]]", "[[Rehydration]]", "[[App Router и Server Com
 **Fiber** — внутреннее дерево React, на котором работает reconciler: работа разбита на единицы, у обновлений есть приоритеты, render можно прервать. На этом построены concurrent-фичи (`startTransition`, Suspense). Подробно в [[Fiber и реконсиляция]].
 
 ## Ключевая идея
+
+📖 [Step 3: React commits changes to the DOM](https://react.dev/learn/render-and-commit#step-3-react-commits-changes-to-the-dom)
+
 Главное в VDOM — не скорость, а **декларативная модель**: описываешь состояние UI, а не шаги по его изменению. Reconciler отделён от хоста: один и тот же React рисует в DOM (react-dom), в нативные view (React Native) или куда угодно ещё.
 
 ## Частые ошибки понимания

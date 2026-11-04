@@ -4,13 +4,20 @@ related: ["[[PKCE]]", "[[OIDC]]", "[[Сессии и JWT]]", "[[Отладка �
 ---
 # OAuth 2.0
 
+📖 [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749) · [RFC 9700: OAuth 2.0 Security BCP](https://datatracker.ietf.org/doc/html/rfc9700)
+
 **Определение.** OAuth 2.0 — протокол **авторизации**. Пользователь логинится у провайдера (Google, GitHub), а приложение получает токен с ограниченными правами и пароль пользователя не видит никогда. Для браузерных и мобильных приложений достаточно знать один flow: **Authorization Code + PKCE**.
 
 ## OAuth и OIDC
+
+📖 [OIDC Core: Introduction](https://openid.net/specs/openid-connect-core-1_0.html#Introduction)
+
 - **OAuth 2.0** отвечает на вопрос «что приложению разрешено»: «разрешаю приложению читать мои календари».
 - **OpenID Connect (OIDC)** — надстройка над OAuth для **аутентификации**: «это именно пользователь X». «Войти через Google» — это OIDC. Подробно в [[OIDC]].
 
 ## Роли
+
+📖 [RFC 6749: Roles](https://datatracker.ietf.org/doc/html/rfc6749#section-1.1)
 
 | Роль | Кто это |
 |---|---|
@@ -20,6 +27,9 @@ related: ["[[PKCE]]", "[[OIDC]]", "[[Сессии и JWT]]", "[[Отладка �
 | Resource Server | API с данными |
 
 ## Регистрация Client
+
+📖 [RFC 6749: Client registration](https://datatracker.ietf.org/doc/html/rfc6749#section-2) · [Client types](https://datatracker.ietf.org/doc/html/rfc6749#section-2.1)
+
 Перед первым входом Client один раз регистрируют у Authorization Server, в консоли провайдера (Google, GitHub, Keycloak и т. д.). При регистрации указывают:
 - **тип приложения** (web, SPA, native). От него зависит, будет ли у Client секрет;
 - **`redirect_uri`** — точные адреса, на которые провайдер вернёт пользователя. При входе значение должно совпасть посимвольно. Для dev и prod адреса разные;
@@ -28,6 +38,8 @@ related: ["[[PKCE]]", "[[OIDC]]", "[[Сессии и JWT]]", "[[Отладка �
 Провайдер выдаёт `client_id` (публичный идентификатор), а серверным приложениям ещё и `client_secret`. У SPA и мобильных приложений секрета нет, вместо него используется [[PKCE]]. Секрет часто показывают только один раз: потерял — выпускаешь новый.
 
 ### Что где хранить
+
+📖 [RFC 6749: Client authentication](https://datatracker.ietf.org/doc/html/rfc6749#section-2.3) · [RFC 8252: Native apps](https://datatracker.ietf.org/doc/html/rfc8252)
 
 | Что | Секретно? | Где хранить |
 |---|---|---|
@@ -50,6 +62,9 @@ related: ["[[PKCE]]", "[[OIDC]]", "[[Сессии и JWT]]", "[[Отладка �
 - `code` делают одноразовым и короткоживущим.
 
 ## Authorization Code + PKCE по шагам
+
+📖 [RFC 6749: Authorization code grant](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1) · [RFC 7636: PKCE protocol](https://datatracker.ietf.org/doc/html/rfc7636#section-4)
+
 1. **Client** генерирует `code_verifier` (секрет, остаётся у Client) и считает от него хеш `code_challenge`. Затем перенаправляет **Resource Owner** на `/authorize` **Authorization Server**, передав `client_id`, `redirect_uri`, `scope`, `state` и `code_challenge`. Сам `code_verifier` не передаётся.
 2. **Resource Owner** логинится у **Authorization Server** и даёт согласие. Authorization Server запоминает `code_challenge` вместе с этим входом.
 3. **Authorization Server** перенаправляет **Resource Owner** обратно на `redirect_uri` с одноразовым `code`.
@@ -62,6 +77,8 @@ related: ["[[PKCE]]", "[[OIDC]]", "[[Сессии и JWT]]", "[[Отладка �
 
 ## Flows
 
+📖 [RFC 6749: Obtaining authorization](https://datatracker.ietf.org/doc/html/rfc6749#section-4) · [OWASP: OAuth 2.0 Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html)
+
 | Flow | Когда |
 |---|---|
 | Authorization Code + PKCE | Веб, SPA, мобильные приложения |
@@ -72,6 +89,9 @@ related: ["[[PKCE]]", "[[OIDC]]", "[[Сессии и JWT]]", "[[Отладка �
 Implicit и Resource Owner Password Credentials (ROPC) устарели, их не используют.
 
 ## OAuth 2.1
+
+📖 [oauth.net/2.1](https://oauth.net/2.1/) · [draft-ietf-oauth-v2-1](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1)
+
 OAuth 2.1 — не новый протокол, а сводка OAuth 2.0 с уже принятыми рекомендациями по безопасности в одной спецификации. В источнике разобран черновик IETF draft-ietf-oauth-v2-1-15, окончательного RFC на тот момент не было. Актуальный статус — на datatracker.ietf.org.
 
 | Что | OAuth 2.0 | OAuth 2.1 |
@@ -92,6 +112,9 @@ OAuth 2.1 — не новый протокол, а сводка OAuth 2.0 с у�
 «Войти через…», доступ к API провайдера от имени пользователя (календарь, репозитории), сервис-к-сервису (Client Credentials). На практике авторизацию берут готовой: Auth.js, Auth0, Clerk, Keycloak, Supabase Auth. Понимать flow нужно, чтобы её настраивать и отлаживать, а не чтобы писать с нуля.
 
 ## Мелочи, которые ломают интеграцию
+
+📖 [RFC 9700: Redirect URI validation](https://datatracker.ietf.org/doc/html/rfc9700#section-4.1) · [RFC 6749: Error response](https://datatracker.ietf.org/doc/html/rfc6749#section-5.2)
+
 - **`state`** — случайная строка, которую сверяют при возврате. Защищает сам редирект-поток от CSRF.
 - **`redirect_uri`** должен совпадать с зарегистрированным символ в символ. Иначе ошибка `redirect_uri mismatch`.
 - В OIDC добавляется **`nonce`**: защита от повторного использования `id_token`.

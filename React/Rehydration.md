@@ -7,6 +7,9 @@ related: ["[[Virtual DOM]]", "[[Event Loop]]", "[[RTK Query]]", "[[SSR-SSG-ISR]]
 Термин используется в двух смыслах, их полезно различать.
 
 ## 1. Гидрация разметки (SSR → клиент)
+
+📖 [hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot) · [Hydration mismatch](https://react.dev/reference/react-dom/client/hydrateRoot#handling-different-client-and-server-content) · [Next.js: hydration error](https://nextjs.org/docs/messages/react-hydration-error)
+
 Сервер отдаёт готовый HTML. Клиентский React **не создаёт DOM заново**, а проходит по существующему, строит своё дерево, навешивает обработчики событий и делает страницу интерактивной (`hydrateRoot`).
 - **Hydration mismatch.** Клиентский рендер должен совпасть с серверным. Типичные причины расхождения: `Date.now()`, `Math.random()`, `typeof window` в рендере, локаль и таймзона, расширения браузера, невалидная вложенность HTML.
 - Правильно: всё, что зависит от клиента, делать в `useEffect`, после гидрации.
@@ -14,6 +17,9 @@ related: ["[[Virtual DOM]]", "[[Event Loop]]", "[[RTK Query]]", "[[SSR-SSG-ISR]]
 - До окончания гидрации страница видна, но не интерактивна. Метрики: TTI / INP.
 
 ## 2. Регидрация состояния
+
+📖 [redux-persist](https://github.com/rt2zz/redux-persist) · [RTK Query: persistence and rehydration](https://redux-toolkit.js.org/rtk-query/usage/persistence-and-rehydration)
+
 Восстановление состояния стора из внешнего источника:
 - **Persist** (`redux-persist`): состояние загружается из `localStorage` / `AsyncStorage` **асинхронно**. Первый рендер происходит с начальным состоянием, поэтому нужен `PersistGate` или флаг `_persist.rehydrated`.
 - **SSR state transfer**: стор заполняется на сервере, сериализуется в HTML (`window.__PRELOADED_STATE__`) и используется как начальное состояние на клиенте. В RTK Query для этого есть `extractRehydrationInfo`.

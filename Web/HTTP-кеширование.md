@@ -4,9 +4,13 @@ related: ["[[ETag]]", "[[CDN]]", "[[Redis-кеш]]", "[[Подписанные �
 ---
 # HTTP-кеширование
 
+📖 [MDN: HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) · [RFC 9111](https://datatracker.ietf.org/doc/html/rfc9111)
+
 **Определение.** Кеш хранит копии ответов, чтобы не ходить за ними на сервер каждый раз. Кеши стоят в нескольких местах на пути ответа (браузер, CDN, прокси), и каждый может отдать устаревшее. Управляют ими заголовок `Cache-Control` и связанные с ним `ETag` и `Vary`.
 
 ## Директивы Cache-Control
+
+📖 [MDN: Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#directives) · [RFC 9111: Cache-Control](https://datatracker.ietf.org/doc/html/rfc9111#section-5.2)
 
 | Директива | Смысл |
 |---|---|
@@ -27,6 +31,9 @@ related: ["[[ETag]]", "[[CDN]]", "[[Redis-кеш]]", "[[Подписанные �
 **Сверка (revalidation).** Сервер отдаёт `ETag`, а браузер в следующий раз шлёт `If-None-Match: <etag>`. Если ничего не изменилось, приходит `304` без тела. Аналог по времени: `Last-Modified` + `If-Modified-Since`. Подробно в [[ETag]].
 
 ## Личный и общий кеш
+
+📖 [Types of caches](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#types_of_caches) · [Private caches](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#private_caches) · [Shared cache](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#shared_cache)
+
 `Cache-Control` — инструкция всем, кто по пути может сохранить копию ответа. Сам он никакой кеш не настраивает. Кеши отличаются тем, кого обслуживают:
 
 ```
@@ -55,6 +62,9 @@ related: ["[[ETag]]", "[[CDN]]", "[[Redis-кеш]]", "[[Подписанные �
 Общий кеш общий по природе места: CDN остаётся общим, даже если в нём лежит защищённое содержимое. Как отдавать личные файлы через CDN, разобрано в [[Подписанные ссылки]].
 
 ## Что меняют public и private
+
+📖 [RFC 9111: private](https://datatracker.ietf.org/doc/html/rfc9111#section-5.2.2.7) · [public](https://datatracker.ietf.org/doc/html/rfc9111#section-5.2.2.9) · [Storing responses to authenticated requests](https://datatracker.ietf.org/doc/html/rfc9111#section-3.5)
+
 Без `private` и `public` кеш работает по стандартным правилам: хранит `GET` с кешируемым статусом (`200`, `301`, `404` и ряд других), а общий кеш не использует ответ на запрос с `Authorization`. `public` снимает часть запретов, `private` полностью запрещает хранение общим кешам.
 
 | Ситуация | Без заголовка | `public` | `private` |
@@ -77,11 +87,17 @@ related: ["[[ETag]]", "[[CDN]]", "[[Redis-кеш]]", "[[Подписанные �
 | `no-store` | не хранит | не хранит |
 
 ## Cache-Control — просьба, а не принуждение
+
+📖 [Heuristic caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#heuristic_caching)
+
 Заголовок только сообщает кешу, что можно хранить. Выполнит ли кеш просьбу, решают он сам и его настройки.
 - **Правило сильнее заголовка.** Ответ с данными пользователя ушёл без `private`, а на CDN включено правило «кешировать всё в `/api/*`». CDN сохранит ответ, и следующий пользователь получит чужие данные. Поэтому `private` ставят на всё персональное, а настройки CDN проверяют отдельно.
 - **Часть ответов не кешируют и без запрета.** Общий кеш не сохраняет ответ на запрос с `Authorization`. Многие CDN не кешируют ответы с `Set-Cookie` (это зависит от настроек).
 
 ## Хеш в имени файла
+
+📖 [Cache busting](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#cache_busting) · [immutable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#immutable)
+
 Хеш — короткая строка, вычисленная от содержимого файла. Тот же файл даёт тот же хеш, изменился хоть байт — хеш другой. Сборщики (Vite, Webpack, Next.js) вставляют его в имя: `app.js` → `app.3f9a1c.js`.
 - По такому имени содержимое никогда не меняется, поэтому файл кешируют на год: `max-age=31536000, immutable`.
 - Вышла новая версия: HTML ссылается на файл с новым именем, браузер качает его, а старый остаётся в кеше невостребованным.
@@ -90,14 +106,23 @@ related: ["[[ETag]]", "[[CDN]]", "[[Redis-кеш]]", "[[Подписанные �
 **Деплой.** Политика для файлов с хешем фиксирована, меняется только имя. О новых именах браузер узнаёт только из HTML, поэтому HTML надолго не кешируют (`no-cache` с ETag или очень короткий `max-age`). Старые файлы после деплоя стоит какое-то время держать на сервере: у пользователя может быть открыта вкладка со старым HTML, который ссылается на старые имена. В Next.js без этого бывают ошибки загрузки чанков после деплоя.
 
 ## Стандартная схема
+
+📖 [Common caching patterns](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#common_caching_patterns)
+
 - JS и CSS с хешем в имени: `max-age=31536000, immutable`.
 - HTML: `no-cache`, чтобы он всегда ссылался на актуальные файлы.
 - API с данными пользователя: `private` или `no-store`.
 
 ## Vary
+
+📖 [MDN: Vary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) · [Caching: Vary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#vary) · [RFC 9110: Vary](https://datatracker.ietf.org/doc/html/rfc9110#section-12.5.5)
+
 Если ответ зависит от заголовка запроса (`Accept-Encoding`, `Origin`, `Accept-Language`), этот заголовок нужно перечислить в `Vary`. Иначе общий кеш отдаст одному пользователю ответ, предназначенный другому.
 
 ## Как проверить, что кеш работает
+
+📖 [Chrome DevTools: Network reference](https://developer.chrome.com/docs/devtools/network/reference)
+
 Поставленный заголовок ещё не значит, что его кто-то исполнил. В Network смотри:
 - `Age: 120` — ответ пролежал в кеше 120 секунд. Это стандартный заголовок, и кеши вычитают его из срока свежести: при `max-age=300` и `Age: 120` копия свежа ещё 180 секунд;
 - `X-Cache: HIT`, `cf-cache-status: HIT`, `x-vercel-cache` — пометки CDN. Они только показывают результат и на поведение не влияют;

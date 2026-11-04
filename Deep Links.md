@@ -4,9 +4,13 @@ related: ["[[Expo Router]]", "[[Routing]]", "[[Signing and Credentials]]"]
 ---
 # Deep Links
 
+📖 [Expo: Linking overview](https://docs.expo.dev/linking/overview/) · [Expo Router: Deep links](https://docs.expo.dev/router/basics/navigation/#deep-links)
+
 Диплинк — URL снаружи приложения (ссылка, пуш, QR, OAuth-редирект), который роутер сопоставляет с экраном. В Expo Router — с файлами в `app/`, как при `router.navigate`.
 
 ## Шпаргалка: что настраивает RN/Web-разработчик
+
+📖 [Linking strategies](https://docs.expo.dev/linking/overview/#linking-strategies) · [Expo Router: Native intent](https://docs.expo.dev/router/advanced/native-intent/)
 
 | Где | Что | Зачем |
 |---|---|---|
@@ -24,6 +28,8 @@ related: ["[[Expo Router]]", "[[Routing]]", "[[Signing and Credentials]]"]
 
 ## Custom scheme или https-ссылка
 
+📖 [Custom scheme](https://docs.expo.dev/linking/into-your-app/#add-a-custom-scheme-in-app-config) · [Universal linking](https://docs.expo.dev/linking/overview/#universal-linking) · [Android: Deep link types](https://developer.android.com/training/app-links/deep-linking#types-deep)
+
 | | Custom scheme | Universal Links (iOS) / App Links (Android) |
 |---|---|---|
 | Вид | `myapp://post/42` | `https://example.com/post/42` |
@@ -38,6 +44,8 @@ related: ["[[Expo Router]]", "[[Routing]]", "[[Signing and Credentials]]"]
 - При `runtimeVersion` с политикой `fingerprint` EAS заметит изменение нативного конфига и не отправит несовместимый OTA-апдейт на старые сборки.
 
 ## Universal links по шагам
+
+📖 [Expo: iOS Universal Links](https://docs.expo.dev/linking/ios-universal-links/) · [Apple: Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains)
 
 ### На пальцах
 Сайт `pizza.ru`, приложение «Пицца». Тебе прислали `https://pizza.ru/order/42`, и она должна открыться в приложении, а не в браузере.
@@ -58,6 +66,9 @@ related: ["[[Expo Router]]", "[[Routing]]", "[[Signing and Credentials]]"]
 Аналогия: ты приходишь на почту за посылкой Иванова. Слов «я от Иванова» мало, нужна доверенность, подписанная самим Ивановым. Приложение — ты, сайт — Иванов, файл на сайте — доверенность.
 
 ### Сторона 1 — приложение
+
+📖 [Native app configuration](https://docs.expo.dev/linking/ios-universal-links/#native-app-configuration)
+
 ```json
 "ios": { "associatedDomains": ["applinks:example.com"] }
 ```
@@ -65,6 +76,9 @@ related: ["[[Expo Router]]", "[[Routing]]", "[[Signing and Credentials]]"]
 - При сборке запись попадает в **entitlements** и вшивается в подпись приложения твоим сертификатом (см. ниже). Подделать эту сторону нельзя: изменить запись можно только пересобрав и переподписав приложение под твоим аккаунтом.
 
 ### Сторона 2 — сайт
+
+📖 [Create AASA file](https://docs.expo.dev/linking/ios-universal-links/#create-aasa-file) · [Host AASA file](https://docs.expo.dev/linking/ios-universal-links/#host-aasa-file)
+
 Сайт отвечает приложению **обычным JSON-файлом по заранее известному адресу**:
 
 ```
@@ -106,6 +120,9 @@ https://example.com/.well-known/apple-app-site-association
 С Expo Router файл кладут в `public/.well-known/`, он деплоится вместе с веб-версией. Если сайт отдельный — его выкладывают туда те, кто делает сайт.
 
 ### Как iPhone их сводит
+
+📖 [Native app verification](https://docs.expo.dev/linking/ios-universal-links/#native-app-verification) · [Apple: Allowing apps and websites to link to your content](https://developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content)
+
 1. **Установка / обновление приложения.** iOS читает entitlements и видит `applinks:example.com` — «приложение претендует на этот домен».
 2. **Проверка сайта.** iOS запрашивает файл, но не с сайта напрямую, а **через CDN Apple** (`app-site-association.cdn-apple.com/a/v1/example.com`): Apple сама периодически скачивает и кэширует файлы сайтов. Поэтому исправленный файл доходит до телефонов с задержкой.
 3. **Сверка.** Если в `appIDs` есть Team ID + bundle ID этого приложения — связь подтверждена. iOS запоминает: «`example.com/post/*` → это приложение, `/admin/*` → нет».
@@ -113,6 +130,9 @@ https://example.com/.well-known/apple-app-site-association
 5. **Нет приложения** или путь не совпал — ссылка открывается в Safari как обычная. Поэтому по тому же адресу на сайте должна быть нормальная страница.
 
 ### Что значит «отдаёт URL приложению»
+
+📖 [Handle URLs](https://docs.expo.dev/linking/into-your-app/#handle-urls) · [RN: Linking — handling deep links](https://reactnative.dev/docs/linking#handling-deep-links)
+
 Приложение не «слушает» ссылки и не лезет в Safari. Работает наоборот: **iOS сама запускает приложение и передаёт ему URL как входной параметр** — так же, как при тапе по иконке, только с данными.
 
 1. iOS решает, что ссылка принадлежит приложению (шаг 4 выше).
@@ -128,6 +148,9 @@ https://example.com/.well-known/apple-app-site-association
 На Android то же самое: система запускает `Activity`, у которой в манифесте есть подходящий `intent-filter`, и кладёт URL в `Intent` (`ACTION_VIEW`, поле `data`). Дальше тот же `Linking` → Expo Router.
 
 ### Android App Links
+
+📖 [Expo: Android App Links](https://docs.expo.dev/linking/android-app-links/) · [Android: Verify App Links](https://developer.android.com/training/app-links/verify-android-applinks) · [Digital Asset Links](https://developers.google.com/digital-asset-links/v1/getting-started)
+
 Та же идея из двух сторон, но другие файлы, и **пути фильтрует приложение, а не сайт**.
 
 **Сторона 1 — приложение: `intentFilters` в `app.json`.**
@@ -211,6 +234,9 @@ adb shell am start -a android.intent.action.VIEW -d "https://example.com/post/42
 Проверить сам файл глазами Google: `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://example.com&relation=delegate_permission/common.handle_all_urls`.
 
 ### Entitlements
+
+📖 [Apple: Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements) · [EAS: iOS capabilities](https://docs.expo.dev/build-reference/ios-capabilities/#entitlements)
+
 **Entitlement — это не разрешение пользователя, а подписанная декларация «что этому приложению позволено делать в системе».** Пользователь её не видит и ничего не подтверждает.
 
 | | Runtime-разрешение | Entitlement |
@@ -246,9 +272,14 @@ iOS при установке и запуске проверяет: **запро
 Галочка Associated Domains в App ID разрешает заявлять домены вообще, без списка. Конкретный домен есть только в entitlements, а подтверждает его файл на сайте. Что физически лежит в `.ipa`, что чем подписано и что iOS проверяет при установке — в [[Signing and Credentials#Что на выходе: из чего состоит подписанный ipa]]. В Expo файл генерирует `prebuild`, capability и профиль обновляет EAS Build. На Android аналога с подписью нет: всё в `AndroidManifest.xml`.
 
 ### Отложенный диплинк
+
+📖 [Play Install Referrer](https://developer.android.com/google/play/installreferrer)
+
 Человек пришёл на лендинг, скачал приложение, открыл — исходная ссылка потеряна, он на главной. Решения: Branch / AppsFlyer (их URL переписывают в `+native-intent.tsx`), на Android — Install Referrer из Google Play. iOS сама этого не умеет.
 
 ## Как проверить
+
+📖 [Test the deep link](https://docs.expo.dev/linking/into-your-app/#test-the-deep-link) · [iOS: Debugging](https://docs.expo.dev/linking/ios-universal-links/#debugging) · [Android: Debugging](https://docs.expo.dev/linking/android-app-links/#debugging)
 
 | Где | Команда |
 |---|---|
@@ -268,6 +299,9 @@ iOS при установке и запуске проверяет: **запро
 - Встроенные браузеры (Instagram, Telegram) часто открывают ссылку у себя.
 
 ## Все маршруты достижимы
+
+📖 [Native intent: redirectSystemPath](https://docs.expo.dev/router/advanced/native-intent/#using-redirectsystempath)
+
 В Expo Router **каждый файл в `app/` открывается по ссылке**, даже без кнопки на него: хватает `scheme`. В React Navigation наоборот: linking-конфиг перечислял пути вручную, и «нет в конфиге» значило «недостижим». Если внешние ссылки не нужны — allowlist в `+native-intent.tsx` (только натив):
 
 ```tsx
@@ -287,6 +321,9 @@ export function redirectSystemPath({ path }: { path: string; initial: boolean })
 Для служебных шагов сценария достаточно, чтобы экран не падал при прямом заходе: нет нужных параметров → `router.replace` на начало.
 
 ## Безопасность
+
+📖 [Android: Unsafe use of deep links](https://developer.android.com/privacy-and-security/risks/unsafe-use-of-deeplinks) · [Implement robust data validation](https://developer.android.com/privacy-and-security/risks/unsafe-use-of-deeplinks#unsafe-use-of-deep-links-implement-robust-data-validation)
+
 Диплинк — **ввод от кого угодно**: ссылку может собрать любой сайт, письмо или приложение. `Protected` и allowlist управляют только навигацией на устройстве, данные защищает только сервер.
 
 ```tsx

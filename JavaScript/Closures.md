@@ -4,6 +4,8 @@ related: ["[[Функции и execution context]]", "[[This binding]]", "[[Ид
 ---
 # Closures
 
+📖 [MDN: Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures)
+
 **Определение.** Замыкание — функция вместе со **ссылкой** на лексическое окружение, в котором она была создана. Это не копия значений и не контекст вызова. Функция «помнит» переменные внешней области видимости даже после того, как внешняя функция завершилась.
 
 ```js
@@ -16,12 +18,18 @@ next(); next(); // 2
 ```
 
 ## Ключевая идея
+
+📖 [Lexical scoping](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures#lexical_scoping) · [Closure scope chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures#closure_scope_chain)
+
 - Захватывается **переменная (binding), а не её значение**. Если переменная изменится, замыкание увидит новое значение.
 - Замыкание создаётся **при каждом вызове** внешней функции. Каждый вызов даёт новое окружение, поэтому два счётчика из двух вызовов `counter()` независимы.
 - Окружение живёт, пока на него есть ссылка, даже после того как внешняя функция завершилась и её контекст снят со стека.
 - Область видимости **лексическая**: определяется тем, где функция написана, а не тем, где вызвана.
 
 ## Где применяется
+
+📖 [Practical closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures#practical_closures) · [Emulating private methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures#emulating_private_methods_with_closures) · [Closures in loops](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures#creating_closures_in_loops_a_common_mistake)
+
 Приватное состояние и модули, фабрики функций, частичное применение и каррирование, memoize, обработчики событий и колбэки, хуки React (каждый рендер — новое замыкание над props и state).
 
 ## Частые ошибки понимания

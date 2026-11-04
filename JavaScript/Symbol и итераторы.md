@@ -7,11 +7,17 @@ related: ["[[Типы]]", "[[Функции и execution context]]"]
 **Определение.** `Symbol` — примитив, каждое значение которого уникально. Используется как ключ свойства, который не столкнётся с другими. Итератор — объект с методом `next()`, который возвращает `{ value, done }`. Итерируемый объект — тот, у которого есть метод `[Symbol.iterator]()`, возвращающий итератор.
 
 ## Symbol
+
+📖 [MDN: Symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol) · [Well-known symbols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol#well-known_symbols) · [Global symbol registry](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol#shared_symbols_in_the_global_symbol_registry)
+
 - `Symbol('id')` всегда новый: `Symbol('id') !== Symbol('id')`. Описание нужно только для отладки.
 - `Symbol.for('id')` берёт символ из глобального реестра по ключу: два вызова вернут один и тот же символ.
 - Встроенные символы (`Symbol.iterator`, `Symbol.asyncIterator`, `Symbol.toPrimitive`) — точки, через которые движок вызывает твой код.
 
 ## Протокол итерации
+
+📖 [Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) · [Iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) · [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol)
+
 `for...of`, спред `[...x]`, деструктуризация `const [a, b] = x` и `Array.from` вызывают `x[Symbol.iterator]()` и дёргают `next()`, пока не придёт `done: true`.
 
 ```js
@@ -28,6 +34,9 @@ class Bag {
 - Метод объявляют в классе, а не вешают на экземпляр: иначе его нет у других экземпляров, и TS ругается на тип.
 
 ## Генераторы
+
+📖 [function*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*) · [Iterators and generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators#generator_functions)
+
 - Вызов генераторной функции тело не выполняет, а возвращает объект-генератор. Он одновременно итератор (есть `next`) и итерируемый (его `[Symbol.iterator]` возвращает его самого).
 - `next()` вызывает движок, когда генератор используется в `for...of` или спреде.
 - `yield [1, 2, 3]` отдаёт один элемент — массив. `yield* [1, 2, 3]` отдаёт элементы по одному.

@@ -4,6 +4,8 @@ related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[CDN]]"]
 ---
 # SSR / SSG / ISR
 
+📖 [Pages Router: SSR](https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering) · [SSG](https://nextjs.org/docs/pages/building-your-application/rendering/static-site-generation)
+
 Стратегии того, **когда** генерируется HTML страницы.
 
 | Стратегия | Когда рендерится HTML | Свежесть данных | Цена |
@@ -14,9 +16,15 @@ related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[CDN]]"]
 | **CSR** | в браузере | свежие | пустой HTML, хуже SEO и первая отрисовка |
 
 ## ISR подробнее
+
+📖 [Incremental Static Regeneration](https://nextjs.org/docs/app/guides/incremental-static-regeneration) · [Time-based revalidation](https://nextjs.org/docs/app/guides/incremental-static-regeneration#time-based-revalidation) · [On-demand revalidation](https://nextjs.org/docs/app/guides/incremental-static-regeneration#on-demand-revalidation-with-revalidatepath)
+
 Модель **stale-while-revalidate**: по истечении `revalidate` первый запрос получает **старую** версию, а в фоне запускается перегенерация. Следующие запросы получают новую. On-demand: `revalidatePath` / `revalidateTag` (например, из вебхука CMS).
 
 ## Pages Router vs App Router
+
+📖 [App Router: Caching and revalidating](https://nextjs.org/docs/app/getting-started/caching-and-revalidating) · [Pages Router: Rendering](https://nextjs.org/docs/pages/building-your-application/rendering)
+
 - **Pages**: явные функции — `getStaticProps` (+ `revalidate` → ISR), `getServerSideProps` (SSR), `getStaticPaths`.
 - **App Router**: стратегия **выводится** из того, как ты получаешь данные. Маршрут статический по умолчанию и становится динамическим при использовании `cookies()`, `headers()`, `searchParams`, некэшируемого `fetch`. Настройки: `export const revalidate`, `dynamic`, `fetch(url, { next: { revalidate, tags } })`. Модель кэширования менялась от версии к версии (в Next 15 `fetch` по умолчанию больше не кэшируется), поэтому поведение надо сверять с версией проекта.
 

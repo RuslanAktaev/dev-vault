@@ -4,11 +4,16 @@ related: ["[[New Architecture]]", "[[JSI]]", "[[Fabric]]"]
 ---
 # TurboModules и Codegen
 
+📖 [Turbo Native Modules](https://reactnative.dev/docs/turbo-native-modules-introduction) · [What is Codegen](https://reactnative.dev/docs/the-new-architecture/what-is-codegen)
+
 **Определение.** Нативный модуль — любой нативный код, открытый для вызова из JS: встроенные в RN (`Alert`, `Linking`, `Appearance`), библиотеки (MMKV, камера, Reanimated) или свои. **TurboModule** — стандарт новой архитектуры, по которому такой модуль описывается, регистрируется и вызывается. **Codegen** генерирует по TS-спеку обвязку между JS и нативом.
 
 В официальном смысле Turbo Native Module = спек + нативный код + интерфейсы от Codegen. В узком смысле иногда так называют сам механизм подключения.
 
 ## Свойства TurboModule
+
+📖 [New Native Modules](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here#new-native-modules)
+
 - **Типизированный контракт**: несовпадение спека и реализации ломает сборку, а не падает в рантайме.
 - **[[JSI]] вместо bridge**: без JSON-сериализации.
 - **Ленивая загрузка**: модуль создаётся при первом обращении, а не на старте.
@@ -16,6 +21,9 @@ related: ["[[New Architecture]]", "[[JSI]]", "[[Fabric]]"]
 - **Безопасный доступ к `jsi::Runtime`** (с 0.75): `RCTTurboModuleWithJSIBindings` на iOS, `TurboModuleWithBindings` на Android; `CallInvoker.invokeAsync` — чтобы перейти в JS-поток.
 
 ## Что пишется руками, что генерируется
+
+📖 [Declare typed specification](https://reactnative.dev/docs/turbo-native-modules-introduction#1-declare-typed-specification) · [Write native platform code](https://reactnative.dev/docs/turbo-native-modules-introduction#4-write-your-native-platform-code)
+
 | | Что |
 |---|---|
 | **Руками** | TS-спек и нативная реализация (Swift/Obj-C, Kotlin/Java, C++) |
@@ -40,6 +48,9 @@ export default TurboModuleRegistry.getEnforcing<Spec>('NativeLocalStorage');
 Регистрация по имени: `TurboModuleRegistry.get` (вернёт `null`, если модуля нет) или `getEnforcing` (бросит ошибку).
 
 ## Модули на C++
+
+📖 [Pure C++ modules](https://reactnative.dev/docs/the-new-architecture/pure-cxx-modules) · [Custom C++ types](https://reactnative.dev/docs/the-new-architecture/custom-cxx-types)
+
 - **Cxx TurboModule** — модуль целиком на C++: прямой доступ к `jsi::Runtime`, одна логика для обеих платформ.
 - **C++-ядро под обычным TurboModule** — частый вариант: MMKV, op-sqlite, quick-crypto, Reanimated.
 
@@ -50,6 +61,9 @@ export default TurboModuleRegistry.getEnforcing<Spec>('NativeLocalStorage');
 - Данные на границе конвертируются, поэтому большие объёмы (картинки, буферы) держат в нативе, а в JS отдают ссылку или результат.
 
 ## Codegen
+
+📖 [What is Codegen](https://reactnative.dev/docs/the-new-architecture/what-is-codegen) · [Using Codegen](https://reactnative.dev/docs/the-new-architecture/using-codegen) · [Configuring Codegen](https://reactnative.dev/docs/the-new-architecture/using-codegen#configuring-codegen)
+
 Программа на Node.js (`@react-native/codegen`), шаблонизатор, не ИИ. Запускается автоматически при сборке: на iOS — скриптами при `pod install`, на Android — Gradle-плагином RN.
 
 **Шаги:**

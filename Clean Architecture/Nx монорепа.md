@@ -7,12 +7,18 @@ related: ["[[SOLID]]", "[[Component Cohesion]]", "[[Component Coupling]]", "[[Pa
 Практическое применение принципов Clean Architecture к фронтенд-монорепе на Nx.
 
 ## Типы библиотек
+
+📖 [Nx: Library types](https://nx.dev/docs/concepts/decisions/project-dependency-rules) · [Project size](https://nx.dev/docs/concepts/decisions/project-size)
+
 - **feature** — умные компоненты и экраны под конкретный сценарий. Могут зависеть от всего ниже.
 - **ui** — презентационные компоненты. Без знания о данных и сторе. Зависят только от `ui` и `util`.
 - **data-access** — работа с данными: API-клиенты, RTK Query API, стор. Не знает о UI.
 - **util** — чистые функции и типы. Зависит только от `util`. Самый стабильный слой.
 
 ## Правила границ
+
+📖 [Enforce module boundaries](https://nx.dev/docs/features/enforce-module-boundaries) · [Configure boundary rules](https://nx.dev/docs/features/enforce-module-boundaries#configure-boundary-rules)
+
 - Теги `type:*` и `scope:*` на проектах + lint-правило `@nx/enforce-module-boundaries`. Нарушение зависимости — ошибка линта, а не вопрос код-ревью.
 - Публичный API библиотеки — только через `index.ts`. Импорты вглубь запрещены.
 - Циклы запрещены. `nx graph` визуализирует граф проектов.

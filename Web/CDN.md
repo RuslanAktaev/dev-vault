@@ -4,9 +4,14 @@ related: ["[[HTTP-кеширование]]", "[[ETag]]", "[[Подписанны
 ---
 # CDN
 
+📖 [MDN: Shared cache](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#shared_cache) · [Cloudflare: Default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
+
 **Определение.** CDN (Content Delivery Network, сеть доставки контента) — сеть серверов по всему миру, которая стоит перед твоим сервером. Через неё идёт весь трафик подключённого домена. Что с этим трафиком делать (кешировать, защищать, ускорять), задаётся настройками. CDN нужен не только для статики.
 
 ## Участвует и кеширует — разные вещи
+
+📖 [Cloudflare: Default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
+
 Если имя (хост) подключено к CDN (в DNS оно указывает на CDN; у Cloudflare это называется «проксирование»), через CDN идёт **любой** запрос к этому имени: HTML, API, картинки. CDN может сохранить копию и отдавать её сам. А может просто передать запрос на твой сервер, но и тогда снимет TLS, отфильтрует ботов и сожмёт ответ.
 
 | Что делает CDN | Статика | Динамика (HTML, API) |
@@ -19,6 +24,9 @@ related: ["[[HTTP-кеширование]]", "[[ETag]]", "[[Подписанны
 | Edge-функции (Workers, Vercel Edge) | Нет | Код выполняется на узле, и ответ может собраться, не доходя до сервера |
 
 ## Что лежит в кеше CDN
+
+📖 [Cloudflare: Cache keys](https://developers.cloudflare.com/cache/how-to/cache-keys/)
+
 - Как правило, ответ целиком: статус, заголовки, тело. JSON кешируется так же, как HTML или картинка, `Content-Type` для CDN просто заголовок.
 - Большие файлы хранятся кусками, и на запрос части файла (`Range`) CDN отдаёт нужный кусок.
 - **Ключ копии**: метод (кешируются GET и HEAD), полный URL вместе с query-строкой и значения заголовков из `Vary`.
@@ -52,6 +60,8 @@ CDN привязан к **имени хоста** в адресе, а не к в
 
 ## Что ставить по типам ответов
 
+📖 [MDN: s-maxage](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#s-maxage) · [stale-while-revalidate](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#stale-while-revalidate) · [Cloudflare: Cache-Control](https://developers.cloudflare.com/cache/concepts/cache-control/)
+
 | Что отдаёшь | Типичные заголовки | Что делает CDN |
 |---|---|---|
 | Статика с хешем (`app.3f9a1c.js`) | `max-age=31536000, immutable` | Кеширует сам |
@@ -61,6 +71,9 @@ CDN привязан к **имени хоста** в адресе, а не к в
 | API с данными пользователя | `private` или `no-store` | Не должен кешировать |
 
 ## Пример на Next.js
+
+📖 [Next.js: headers](https://nextjs.org/docs/app/api-reference/config/next-config-js/headers) · [Caching and revalidating](https://nextjs.org/docs/app/getting-started/caching-and-revalidating)
+
 Next.js сам выставляет `Cache-Control` в зависимости от типа страницы (App Router, документация v16). Исполняет эти заголовки то, что стоит перед ним.
 
 | Страница | Что выставляет Next.js |
@@ -95,6 +108,8 @@ export default {
 - **Свой сервер за Cloudflare**: `_next/static` с хешем кешируется по расширению, HTML (`/about`, `/blog/*`) — только по правилу в панели. `private` и `no-store` с динамических страниц Cloudflare уважает.
 
 ## Как обновить копию в CDN
+
+📖 [Cloudflare: Purge cache](https://developers.cloudflare.com/cache/how-to/purge-cache/) · [MDN: Cache busting](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#cache_busting)
 
 | Способ | Как работает | Когда |
 |---|---|---|

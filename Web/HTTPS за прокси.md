@@ -8,6 +8,9 @@ related: ["[[HTTP-заголовки]]", "[[HTTPS и TLS]]", "[[HSTS]]", "[[Cook
 **Определение.** Обычно TLS снимает reverse proxy (nginx, балансировщик, CDN), а до приложения запрос идёт по обычному HTTP. Приложение видит только этот внутренний участок и не знает, что снаружи был HTTPS. Заголовки `X-Forwarded-*` передают ему, каким запрос был до прокси.
 
 ## Схема: TLS termination
+
+📖 [MDN: Proxy servers and tunneling](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling)
+
 ```
 браузер ──HTTPS──► reverse proxy ──HTTP──► приложение
         ◄──HTTPS──               ◄──HTTP──
@@ -30,6 +33,9 @@ related: ["[[HTTP-заголовки]]", "[[HTTPS и TLS]]", "[[HSTS]]", "[[Cook
 - **IP клиента** — у всех запросов IP прокси: ломаются rate limiting, логи, гео.
 
 ## Заголовки
+
+📖 [MDN: X-Forwarded-Proto](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-Proto) · [X-Forwarded-For](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For) · [Forwarded (RFC 7239)](https://datatracker.ietf.org/doc/html/rfc7239)
+
 | Заголовок | Что передаёт | Пример |
 |---|---|---|
 | `X-Forwarded-Proto` | Исходную схему | `https` |
@@ -40,6 +46,9 @@ related: ["[[HTTP-заголовки]]", "[[HTTPS и TLS]]", "[[HSTS]]", "[[Cook
 `X-Forwarded-*` — де-факто стандарт, `Forwarded` — официальный, но поддерживается реже.
 
 ## Безопасность
+
+📖 [X-Forwarded-For: security and privacy concerns](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For#security_and_privacy_concerns)
+
 - Клиент может прислать любые `X-Forwarded-*` сам. Доверять им можно **только от своих прокси**.
 - По умолчанию фреймворки заголовки игнорируют. Доверие включают явно: `trust proxy`, `TrustProxies`.
 - **`X-Forwarded-For` читают справа налево**: правые адреса дописаны своими прокси, их отбрасывают, и первый недоверенный адрес — клиент. Самый левый адрес мог подставить клиент.
@@ -47,6 +56,9 @@ related: ["[[HTTP-заголовки]]", "[[HTTPS и TLS]]", "[[HSTS]]", "[[Cook
 - Свой внешний прокси должен **перезаписывать** `X-Forwarded-Proto` и `X-Forwarded-Host`, а не передавать клиентские.
 
 ## Настройка
+
+📖 [nginx: proxy_set_header](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header) · [Express: behind proxies](https://expressjs.com/en/guide/behind-proxies.html)
+
 **Nginx** — передать заголовки:
 ```nginx
 location / {
@@ -79,6 +91,9 @@ app.set('trust proxy', 1); // доверять одному хопу; можно
 - Абсолютные URL надёжнее строить из конфига (публичный URL сайта), а не из заголовков запроса.
 
 ## Редирект http → https — на прокси
+
+📖 [nginx: return](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html#return)
+
 Прокси знает, по какой схеме пришёл запрос, приложение — нет. Поэтому редирект делают на прокси:
 ```nginx
 server {
@@ -94,6 +109,9 @@ server {
 - **CSP `upgrade-insecure-requests`** ([[XSS и CSP]]) — браузер переписывает `http://` ресурсы страницы на `https://`. Маскирует mixed content, но не чинит `Location`, куки и `redirect_uri`.
 
 ## Reverse proxy и forward proxy
+
+📖 [MDN: Proxy servers and tunneling](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling)
+
 | | Reverse proxy | Forward proxy |
 |---|---|---|
 | Стоит | Перед сервером | Перед клиентом |

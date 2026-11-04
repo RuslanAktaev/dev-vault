@@ -4,9 +4,14 @@ related: ["[[HSTS]]", "[[Отладка веб-запросов]]", "[[CDN]]", "
 ---
 # HTTPS и TLS
 
+📖 [MDN: Transport Layer Security](https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security) · [RFC 8446 (TLS 1.3)](https://datatracker.ietf.org/doc/html/rfc8446)
+
 **Определение.** HTTPS — это HTTP поверх TLS (Transport Layer Security). TLS защищает соединение тремя способами: шифрует данные, проверяет их целостность и подтверждает, что ты говоришь с настоящим сервером. SSL (Secure Sockets Layer) — устаревший предшественник TLS, имя осталось в разговорной речи («SSL-сертификат»).
 
 ## Целостность и аутентификация — разные защиты
+
+📖 [RFC 8446: Introduction](https://datatracker.ietf.org/doc/html/rfc8446#section-1)
+
 Это две разные атаки, и одна защита не заменяет другую.
 
 | | Подмена данных | Подмена сервера (MITM, «человек посередине») |
@@ -16,6 +21,9 @@ related: ["[[HSTS]]", "[[Отладка веб-запросов]]", "[[CDN]]", "
 | Что ловит | Целостность: тег не сойдётся | Аутентификация: сертификат не пройдёт проверку |
 
 ### Как работает целостность
+
+📖 [RFC 8446: Record payload protection (AEAD)](https://datatracker.ietf.org/doc/html/rfc8446#section-5.2)
+
 1. **Общий ключ появляется в handshake.** Стороны обмениваются промежуточными значениями (обмен Диффи-Хеллмана, в TLS обычно ECDHE, Elliptic Curve Diffie-Hellman Ephemeral — на эллиптических кривых с временными значениями), и каждая вычисляет у себя один и тот же ключ. Сам ключ по сети не идёт, и по перехваченным значениям его не вычислить.
 2. **Отправитель считает тег** (MAC, Message Authentication Code — короткий проверочный код) от данных записи (блок до 16 КБ), её порядкового номера и ключа. Тег короткий, у современных шифров 16 байт. По сети уходят данные и тег, ключа там нет. Шифры AEAD (Authenticated Encryption with Associated Data) шифруют и считают тег за один проход.
 3. **Получатель** считает тег сам и сравнивает с пришедшим. Не совпало — соединение обрывается.
@@ -27,6 +35,9 @@ related: ["[[HSTS]]", "[[Отладка веб-запросов]]", "[[CDN]]", "
 **Почему целостности мало.** Посредник вырабатывает ключ с тобой сам и ставит правильные теги. Целостность защищает от тех, у кого нет ключа, но не от того, с кем ты ключ выработал.
 
 ### Как работает аутентификация
+
+📖 [RFC 8446: Authentication messages](https://datatracker.ietf.org/doc/html/rfc8446#section-4.4) · [MDN: TLS handshake](https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security#tls_handshake)
+
 Держится на двух вещах вместе:
 - **сертификат**: «публичный ключ K принадлежит `bank.com`», подписанный центром сертификации, которому доверяет браузер;
 - **подпись handshake**: сервер подписывает данные handshake своим **приватным** ключом, браузер проверяет её публичным ключом из сертификата.
@@ -43,6 +54,8 @@ related: ["[[HSTS]]", "[[Отладка веб-запросов]]", "[[CDN]]", "
 
 ## Сертификат
 
+📖 [RFC 5280: Certificate profile](https://datatracker.ietf.org/doc/html/rfc5280#section-4)
+
 | Поле | Что значит |
 |---|---|
 | Домены (SAN, Subject Alternative Name) | Для каких имён выдан: `example.com`, `www.example.com` |
@@ -58,6 +71,9 @@ related: ["[[HSTS]]", "[[Отладка веб-запросов]]", "[[CDN]]", "
 - Контроль над доменом центр проверяет файлом на сайте (HTTP-01) или TXT-записью в DNS (DNS-01).
 
 ## Центры сертификации и цепочка доверия
+
+📖 [RFC 5280: Certification path validation](https://datatracker.ietf.org/doc/html/rfc5280#section-6) · [Let's Encrypt: Chains of trust](https://letsencrypt.org/certificates/#chains)
+
 **Центр сертификации (CA, Certificate Authority)** — организация, которая подтверждает, что публичный ключ принадлежит домену, и ставит подпись: Let's Encrypt, DigiCert, Sectigo, GlobalSign, Google Trust Services. Браузер не ходит к центру при каждом визите: подпись выдаётся заранее, а проверка при соединении идёт локально.
 
 Браузер и сервер напрямую друг другу не доверяют, у них общий знакомый — центр:

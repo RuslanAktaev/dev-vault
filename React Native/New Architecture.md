@@ -4,9 +4,14 @@ related: ["[[Virtual DOM]]", "[[Event Loop]]", "[[Fabric]]", "[[JSI]]", "[[Turbo
 ---
 # New Architecture
 
+📖 [RN: About the New Architecture](https://reactnative.dev/architecture/landing-page) · [The New Architecture is here](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here)
+
 Замена старого **Bridge** на прямое взаимодействие JS ↔ native через C++. Состав: **JSI + Fabric + TurboModules + Codegen**; рядом обычно называют Hermes — движок по умолчанию, формально отдельная часть. Включена по умолчанию с RN 0.76, поддержку библиотек сверяй с документацией своей версии.
 
 ## Что было: Bridge
+
+📖 [Why a New Architecture](https://reactnative.dev/architecture/landing-page#why-a-new-architecture) · [Removing the bridge](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here#removing-the-bridge)
+
 - JS и native общались **асинхронными батчами JSON-сообщений** через очередь моста.
 - Сериализация и копирование данных на каждый вызов, синхронные вызовы невозможны. Ошибки типов на границе — только в рантайме.
 - Все нативные модули инициализировались на старте.
@@ -15,6 +20,9 @@ related: ["[[Virtual DOM]]", "[[Event Loop]]", "[[Fabric]]", "[[JSI]]", "[[Turbo
 - Concurrent-фичи React не работали.
 
 ## Из чего состоит
+
+📖 [What is the New Architecture](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here#what-is-the-new-architecture) · [New Native Modules](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here#new-native-modules) · [New Renderer](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here#new-renderer) · [RN 0.82: New Architecture only](https://reactnative.dev/blog/2025/10/08/react-native-0.82#new-architecture-only)
+
 | Часть | Роль | Подробно |
 |---|---|---|
 | JSI | C++ API: JS держит ссылки на C++-объекты и вызывает их напрямую, без сериализации, в том числе синхронно | [[JSI]] |

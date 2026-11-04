@@ -4,9 +4,14 @@ related: ["[[HTTP-заголовки]]", "[[Cookies]]", "[[Отладка веб
 ---
 # CORS
 
+📖 [MDN: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) · [Fetch Standard: CORS protocol](https://fetch.spec.whatwg.org/#http-cors-protocol)
+
 **Определение.** CORS (Cross-Origin Resource Sharing) — способ, которым сервер сообщает браузеру: «страницам с этого origin можно читать мои ответы». CORS защищает пользователя в браузере, а не сервер, и настраивается только на стороне API.
 
 ## Same-Origin Policy
+
+📖 [MDN: Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) · [Cross-origin network access](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy#cross-origin_network_access)
+
 По умолчанию скрипт со страницы `a.com` не может прочитать ответ от `b.com`. При этом **сам запрос уходит**, браузер только не отдаёт результат странице. Отсюда:
 - ошибка CORS значит «в ответе нет разрешающих заголовков», а не «запрос не дошёл»;
 - curl, Postman и серверы CORS игнорируют, это правило браузера.
@@ -14,10 +19,16 @@ related: ["[[HTTP-заголовки]]", "[[Cookies]]", "[[Отладка веб
 Origin — это схема + хост + порт. `app.example.com` и `api.example.com` — разные origin, хотя и один site, поэтому между ними CORS нужен.
 
 ## Простые запросы и preflight
+
+📖 [Simple requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#simple_requests) · [Preflighted requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#preflighted_requests)
+
 - **Простые запросы** уходят сразу. Это GET, HEAD и POST с телом `text/plain`, `application/x-www-form-urlencoded` или `multipart/form-data`. Но если в ответе нет нужных заголовков, JS его не прочитает.
 - **«Непростые»** — JSON в теле, заголовок `Authorization`, методы PUT/DELETE/PATCH. Перед ними браузер сам отправляет `OPTIONS` с вопросом «а можно?» и только после разрешения шлёт настоящий запрос. Поэтому в Network видно два запроса.
 
 ### Что несёт preflight
+
+📖 [The HTTP request headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#the_http_request_headers)
+
 Это обычный HTTP-запрос `OPTIONS`. В нём только то, что серверу нужно для решения. Данных пользователя там нет.
 
 ```http
@@ -43,6 +54,8 @@ Access-Control-Request-Headers: content-type, authorization
 
 ## Ответ сервера
 
+📖 [The HTTP response headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#the_http_response_headers) · [Credentialed requests and wildcards](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#credentialed_requests_and_wildcards) · [CORS and caching (Vary)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin#cors_and_caching)
+
 ```http
 Access-Control-Allow-Origin: https://app.example.com
 Access-Control-Allow-Methods: GET, POST, PUT, DELETE
@@ -62,6 +75,8 @@ Vary: Origin
 | Заголовки ответа | `Access-Control-Expose-Headers` | Какие нестандартные заголовки ответа увидит JS |
 
 ## Как настроить
+
+📖 [Express: cors middleware](https://expressjs.com/en/resources/middleware/cors.html)
 
 **Express**, пакет `cors`. Middleware сам отвечает на `OPTIONS`. Подключать его нужно до роутов и до авторизации. Для отдельного роута: `app.options('/products/:id', cors())`.
 
@@ -87,6 +102,9 @@ app.use(cors({
 **Для разработки.** Прокси dev-сервера (Vite, Next rewrites) делает так, что браузер ходит на тот же origin, и CORS исчезает. В проде проще держать фронт и API под одним доменом за reverse proxy.
 
 ## Что чаще всего ломается
+
+📖 [MDN: CORS errors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+
 - **`Allow-Origin: *` вместе с куками.** При `credentials: 'include'` браузер требует конкретный origin.
 - **Preflight закрыт авторизацией.** `OPTIONS` приходит без токена и без куки.
 - **Сервер упал с 500, а в консоли «CORS error».** У ответа с ошибкой нет CORS-заголовков. Реальный статус смотри в Network.

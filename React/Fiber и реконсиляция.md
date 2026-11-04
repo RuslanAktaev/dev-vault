@@ -4,6 +4,8 @@ related: ["[[Virtual DOM]]", "[[setState и хуки]]", "[[Fabric]]"]
 ---
 # Fiber и реконсиляция
 
+📖 [Legacy docs: What is React Fiber](https://legacy.reactjs.org/docs/faq-internals.html#what-is-react-fiber) · [Reconciliation](https://legacy.reactjs.org/docs/reconciliation.html)
+
 **Определение.** Fiber — долгоживущий JS-объект, узел внутреннего дерева React. Реконсилер — алгоритм, который сравнивает новые React-элементы с этим деревом и решает, что изменить. Рендерер применяет изменения к платформе. Fiber — это структура данных и архитектура, на которой работает реконсилер, а не имя реконсилера.
 
 ## Термины
@@ -29,11 +31,17 @@ related: ["[[Virtual DOM]]", "[[setState и хуки]]", "[[Fabric]]"]
 Названия полей меняются между версиями (`effectTag` стал `flags`), важна идея.
 
 ## Два дерева
+
+📖 [Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state#state-is-tied-to-a-position-in-the-tree)
+
 - **current** — то, что сейчас на экране.
 - **work-in-progress** — строится при новом рендере.
 - После commit они меняются местами сменой указателя. Файберы связаны через `alternate`, поэтому память переиспользуется.
 
 ## Как проходит ререндер
+
+📖 [The diffing algorithm](https://legacy.reactjs.org/docs/reconciliation.html#the-diffing-algorithm) · [Keys](https://legacy.reactjs.org/docs/reconciliation.html#keys) · [Resetting state with a key](https://react.dev/learn/preserving-and-resetting-state#option-2-resetting-state-with-a-key)
+
 1. Компоненты вызываются и возвращают **новые элементы**. Дерево элементов перестраивается, кроме пропущенных поддеревьев.
 2. Реконсилер сравнивает новые элементы с **текущими файберами** по `type` и `key`. Старые элементы React не хранит, сравнивать не с чем.
    - Тот же `type` и `key` — файбер переиспользуется через `alternate`, получает новые `pendingProps`.
@@ -48,6 +56,9 @@ related: ["[[Virtual DOM]]", "[[setState и хуки]]", "[[Fabric]]"]
 **Эвристики для O(n).** Разные типы — пересоздать поддерево. Списки сопоставляются по `key`. Индекс как `key` ломает состояние в изменяемых списках.
 
 ## Две фазы
+
+📖 [Render and commit](https://react.dev/learn/render-and-commit) · [Step 3: commit](https://react.dev/learn/render-and-commit#step-3-react-commits-changes-to-the-dom)
+
 - **Render (reconciliation)** — чистая, без побочных эффектов. В concurrent-режиме **прерываемая**: React может отложить её ради более срочной работы или выполнить повторно.
 - **Commit** — синхронная, без прерываний. Применяются изменения, затем `useLayoutEffect`, затем `useEffect`.
 

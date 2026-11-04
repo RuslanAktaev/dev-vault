@@ -4,9 +4,14 @@ related: ["[[Event Loop]]", "[[Rehydration]]", "[[Nx монорепа]]", "[[И�
 ---
 # RTK Query
 
+📖 [RTK Query overview](https://redux-toolkit.js.org/rtk-query/overview)
+
 **Определение.** Слой загрузки и кэширования серверных данных поверх Redux Toolkit. Описываешь эндпоинты, а RTK Query сам генерирует хуки, редьюсер и middleware с кэшем.
 
 ## Ключевые понятия
+
+📖 [Cache behavior](https://redux-toolkit.js.org/rtk-query/usage/cache-behavior) · [Automated re-fetching (tags)](https://redux-toolkit.js.org/rtk-query/usage/automated-refetching) · [Manual cache updates](https://redux-toolkit.js.org/rtk-query/usage/manual-cache-updates)
+
 - `createApi({ baseQuery, endpoints })` — одно API на один бэкенд. `query` — чтение, `mutation` — изменение.
 - **Кэш-ключ = эндпоинт + сериализованные аргументы.** `getUser(1)` и `getUser(2)` — разные записи.
 - **Подписки.** Каждый компонент, который вызвал хук, — подписчик. Когда подписчиков нет, запись удаляется через `keepUnusedDataFor` (по умолчанию 60 с).
@@ -17,6 +22,9 @@ related: ["[[Event Loop]]", "[[Rehydration]]", "[[Nx монорепа]]", "[[И�
 - Полезное: `skip` / `skipToken`, `pollingInterval`, `refetchOnFocus` / `refetchOnReconnect` (нужен `setupListeners`), `selectFromResult` для точечных ререндеров.
 
 ## Где применяется
+
+📖 [Server side rendering](https://redux-toolkit.js.org/rtk-query/usage/server-side-rendering) · [Persistence and rehydration](https://redux-toolkit.js.org/rtk-query/usage/persistence-and-rehydration)
+
 Серверное состояние: списки, детали, CRUD. В Nx лежит в `data-access`-библиотеке, фичи используют хуки.
 
 ## Частые ошибки понимания

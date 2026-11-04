@@ -4,9 +4,13 @@ related: ["[[Deep Links]]"]
 ---
 # Signing and Credentials
 
+📖 [EAS: App credentials](https://docs.expo.dev/app-signing/app-credentials/) · [Managed credentials](https://docs.expo.dev/app-signing/managed-credentials/)
+
 Сертификаты и ключи, без которых приложение нельзя собрать и опубликовать: Android, iOS и то, как этим управляет **EAS** (Expo Application Services).
 
 ## Android
+
+📖 [Android: Sign your app](https://developer.android.com/studio/publish/app-signing) · [Play App Signing](https://developer.android.com/studio/publish/app-signing#app-signing-google-play) · [EAS: Android credentials](https://docs.expo.dev/app-signing/app-credentials/#android)
 
 Публиковать можно и как `.apk` напрямую, но обычно — через Google Play (нужен аккаунт в Play Console).
 
@@ -19,6 +23,9 @@ related: ["[[Deep Links]]"]
 **Правило:** ключей подписи на Android всего два — upload и app signing, причём второй разработчик никогда не видит. Service account — это не про подпись билда, а про API-доступ к консоли, и нужен **только для автоматизации** (`eas submit`, fastlane, CI). При ручной загрузке AAB через UI Play Console он не нужен вообще.
 
 ### Что на выходе: подпись APK / AAB
+
+📖 [Android App Bundles](https://developer.android.com/guide/app-bundle) · [Certificates and keystores](https://developer.android.com/studio/publish/app-signing#certificates-keystores)
+
 - **Исходник:** `android/app/src/main/AndroidManifest.xml` (Expo генерирует из `app.json`). Там package name, permissions, `intent-filter` для диплинков и App Links (`autoVerify="true"`). В сборке манифест хранится в бинарном XML.
 - **Подпись APK** (APK Signature Scheme v2/v3): отдельный блок внутри zip, перед central directory. В нём хэши всего содержимого архива, подпись **ключом подписи** и сертификат с публичным ключом. Поменял любой байт — подпись не сходится.
 - **С Play App Signing:** ты загружаешь `.aab`, подписанный **upload key**. Google проверяет, что загрузил ты, генерирует из AAB APK под устройства и подписывает их **app signing key**, который хранится у Google. На телефоны пользователей попадает подпись Google-ключом.
@@ -27,6 +34,9 @@ related: ["[[Deep Links]]"]
 - **Посмотреть:** `apksigner verify --print-certs app.apk` (сертификат и SHA-256), `aapt2 dump xmltree app.apk --file AndroidManifest.xml` (манифест).
 
 ### eas build ≠ eas submit
+
+📖 [EAS Build](https://docs.expo.dev/build/introduction/) · [EAS Submit](https://docs.expo.dev/submit/introduction/) · [Submit to Google Play](https://docs.expo.dev/submit/android/)
+
 - `eas build` — только **собирает** бинарник (APK/AAB) и кладёт его на серверы Expo. В Play не публикует.
 - `eas submit` — отдельная команда, заливает уже собранный билд в Play Console или App Store Connect.
 
@@ -39,9 +49,14 @@ eas submit -p android --profile=production    # загрузка в Play Console
 Профили (`development` / `preview` / `production`) описываются в `eas.json`.
 
 ### Google Play Developer API
+
+📖 [Google Play Developer API](https://developers.google.com/android-publisher) · [Creating a Google Service Account](https://expo.fyi/creating-google-service-account)
+
 REST API (`androidpublisher/v3`) для программного управления консолью: сабмит билдов, смена трека, метаданные, in-app products, отзывы, отчёты. Работает через модель **Edits** — транзакция: `edits.insert` → загрузка → `edits.tracks.update` → `edits.commit`; до коммита ничего не публикуется. Аутентификация — OAuth2 через service account.
 
 ## iOS
+
+📖 [Apple: Certificates overview](https://developer.apple.com/help/account/certificates/certificates-overview) · [EAS: iOS credentials](https://docs.expo.dev/app-signing/app-credentials/#ios) · [Submit to App Store](https://docs.expo.dev/submit/ios/)
 
 Нужен платный Apple Developer Program ($99/год). Релиз возможен **только** через App Store Connect.
 
@@ -62,6 +77,9 @@ REST API (`androidpublisher/v3`) для программного управле�
 ASC API Key покрывает весь API App Store Connect (не только загрузку билда: TestFlight-группы, метаданные, отчёты), а его права зависят от роли, с которой он создан (Admin / App Manager / Developer).
 
 ### Capabilities
+
+📖 [EAS: iOS capabilities](https://docs.expo.dev/build-reference/ios-capabilities/) · [Apple: Capabilities](https://developer.apple.com/documentation/xcode/capabilities)
+
 **Capabilities ≠ runtime-разрешения.** Capabilities — это Push Notifications, Sign in with Apple, HealthKit, App Groups, Associated Domains, iCloud: они включаются в App ID. Доступ к гео, камере, фото, микрофону — это runtime-разрешения: описываются в `Info.plist` (`NSCameraUsageDescription` и т.п.) и спрашиваются у пользователя во время работы. С App ID и порталом Apple они никак не связаны.
 
 Где включаются capabilities:
@@ -71,6 +89,9 @@ ASC API Key покрывает весь API App Store Connect (не только
 Capability работает только в связке из трёх частей: галочка в App ID, provisioning profile с ней и файл `.entitlements` в сборке. Entitlements вшивает в подпись твой сертификат, профиль подписывает Apple; iOS при установке проверяет, что запрошенное в entitlements есть в профиле, поэтому «дописать себе» право нельзя. Оба места должны совпадать, а после добавления новой capability provisioning profile нужно перегенерировать (automatic signing делает это сам). В Expo/EAS capabilities задаются декларативно через config plugins в `app.json`, и EAS сам синхронизирует галочки на портале через API.
 
 ### Что на выходе: из чего состоит подписанный ipa
+
+📖 [TN3125: Inside code signing — provisioning profiles](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+
 **Исходники** (в Expo их генерирует `npx expo prebuild` из `app.json`):
 - `ios/MyApp/Info.plist` — метаданные: bundle ID, версия, custom scheme (`CFBundleURLTypes` → `CFBundleURLSchemes`), тексты runtime-разрешений (`NSCameraUsageDescription`).
 - `ios/MyApp/MyApp.entitlements` — plist с запрашиваемыми правами. Xcode берёт его по build setting `CODE_SIGN_ENTITLEMENTS`:
@@ -135,15 +156,23 @@ security cms -D -i Payload/MyApp.app/embedded.mobileprovision   # профиль
 ```
 
 ### Локальные сборки vs EAS-управляемые
+
+📖 [Local credentials (credentials.json)](https://docs.expo.dev/app-signing/local-credentials/) · [Local builds](https://docs.expo.dev/build-reference/local-builds/)
+
 - `eas build --profile development` — сборка на серверах Expo, credentials живут в `eas credentials` и там же видны.
 - `npx expo run:ios` — подпись делает локально Xcode: Keychain на Mac + Apple ID, залогиненный в Xcode. EAS об этом не знает и покажет «not configured», хотя сертификат и профиль реально существуют — просто не в его системе учёта.
 - Expo Go своего сертификата не требует вообще: это готовое подписанное приложение, которое подгружает JS-бандл.
 
 ### EAS умеет и генерировать сертификаты, и принимать готовые
+
+📖 [Managed credentials](https://docs.expo.dev/app-signing/managed-credentials/#generating-app-signing-credentials) · [Syncing credentials](https://docs.expo.dev/app-signing/syncing-credentials/)
+
 - **Автогенерация** — EAS сам ходит в Apple Developer API и создаёт сертификат и профиль от имени аккаунта (при первой настройке нужна авторизация с 2FA).
 - **Загрузка своего** — `eas credentials` → «Provide my own» либо `credentials.json`. Это важно для проекта с историей публикаций: нужно переиспользовать существующий Distribution-сертификат, а не плодить новый — у Apple есть лимит на число активных distribution-сертификатов на команду.
 
 ## Где что лежит в EAS
+
+📖 [Inspecting credentials configuration](https://docs.expo.dev/app-signing/managed-credentials/#inspecting-credentials-configuration)
 
 **Уровень аккаунта** (expo.dev → Account → Credentials) — общий пул, шарится между проектами: Apple Distribution Certificates, Apple Push Keys, App Store Connect API Keys, Apple Teams, Google Service Account Keys.
 

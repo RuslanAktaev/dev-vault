@@ -4,9 +4,14 @@ related: ["[[Cookies]]", "[[CORS]]", "[[HTTP-кеширование]]", "[[HSTS]
 ---
 # HTTP-заголовки
 
+📖 [MDN: HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers) · [RFC 9110: Fields](https://datatracker.ietf.org/doc/html/rfc9110#section-5)
+
 **Определение.** Заголовки — это метаданные запроса и ответа. Через них клиент и сервер договариваются о формате и сжатии тела, передают авторизацию и куки, делают редиректы и включают политики безопасности.
 
 ## Устройство: имя, значение, директива
+
+📖 [RFC 9110: Field names](https://datatracker.ietf.org/doc/html/rfc9110#section-5.1) · [Field values](https://datatracker.ietf.org/doc/html/rfc9110#section-5.5) · [Parameters](https://datatracker.ietf.org/doc/html/rfc9110#section-5.6.6)
+
 Заголовок — это пара «имя: значение». В `Content-Type: application/json` имя `Content-Type`, значение `application/json`.
 
 Значение может быть:
@@ -21,6 +26,8 @@ related: ["[[Cookies]]", "[[CORS]]", "[[HTTP-кеширование]]", "[[HSTS]
 - Директива — часть значения, а не отдельный заголовок. У заголовков вроде `Content-Type` то же самое обычно называют «параметром». Единого строгого термина нет.
 
 ## Заголовки, которые встречаются постоянно
+
+📖 [MDN: HTTP headers by category](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers#authentication)
 
 | Заголовок | Зачем |
 |---|---|

@@ -4,6 +4,8 @@ related: ["[[Cookies]]", "[[OAuth 2.0]]", "[[OIDC]]", "[[Отладка веб-�
 ---
 # Сессии и JWT
 
+📖 [OWASP: Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) · [OWASP: JWT](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html)
+
 **Ключевая идея.** HTTP ничего не помнит, поэтому после логина нужно доказывать, кто ты, в каждом запросе. Есть два способа:
 - **серверная сессия**: клиент носит случайный ключ, данные лежат на сервере;
 - **JWT**: клиент носит сами данные, подписанные сервером.
@@ -19,6 +21,8 @@ related: ["[[Cookies]]", "[[OAuth 2.0]]", "[[OIDC]]", "[[Отладка веб-�
 | Где оправдан | Классический веб | Много сервисов, мобильные клиенты, внешние API, OAuth/OIDC |
 
 ## Серверная сессия
+
+📖 [OWASP: Session ID properties](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-id-properties)
 
 | Термин | Что это |
 |---|---|
@@ -54,7 +58,12 @@ related: ["[[Cookies]]", "[[OAuth 2.0]]", "[[OIDC]]", "[[Отладка веб-�
 
 ## JWT
 
+📖 [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519)
+
 ### Из чего состоит
+
+📖 [RFC 7519: JWT overview](https://datatracker.ietf.org/doc/html/rfc7519#section-3) · [Claims](https://datatracker.ietf.org/doc/html/rfc7519#section-4) · [OWASP: Token structure](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#token-structure)
+
 Одна строка из трёх частей через точку: `header.payload.signature`.
 
 ```
@@ -78,11 +87,17 @@ JSON.parse(Buffer.from(payload, 'base64url').toString()); // { sub: '42', role: 
 **Signature** считается от строки `header.payload`. При HS256 это HMAC с общим секретом, при RS256 — подпись приватным ключом.
 
 ### Как сервер проверяет токен
+
+📖 [RFC 7519: Validating a JWT](https://datatracker.ietf.org/doc/html/rfc7519#section-7.2)
+
 «Заголовок» здесь — первая часть самого JWT (header), а не HTTP-заголовок. Токен целиком обычно едет в HTTP-заголовке `Authorization: Bearer ...` или в куке.
 
 Сервер берёт `header` и `payload` из присланной строки, сам считает подпись тем же способом и сравнивает с присланной. Если подписи совпали, токен не меняли. Стоит изменить хоть байт в payload (например, `role: admin`), и подпись не сойдётся. Итог: **подделать токен без ключа нельзя, а прочитать можно.** Подпись защищает от подмены, а не от чтения.
 
 ### Что из этого следует
+
+📖 [OWASP: JWT revocation](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#jwt-revocation)
+
 - Данные о пользователе лежат в самом токене, сервер ничего не хранит. Проверка — это проверка подписи, без БД.
 - Поэтому отозвать токен до `exp` нельзя без дополнительного хранилища (чёрного списка).
 - Payload видит клиент, поэтому класть в него можно только несекретное: id, роль, срок.
@@ -93,6 +108,8 @@ JSON.parse(Buffer.from(payload, 'base64url').toString()); // { sub: '42', role: 
 
 ### Что проверять кроме подписи
 
+📖 [RFC 8725: Validate issuer and subject](https://datatracker.ietf.org/doc/html/rfc8725#section-3.8) · [Audience](https://datatracker.ietf.org/doc/html/rfc8725#section-3.9) · [OWASP: Issuer and audience confusion](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#issuer-and-audience-confusion)
+
 | Поле | Что значит | Если не проверять |
 |---|---|---|
 | `exp` | Срок действия | Токен работает вечно |
@@ -100,6 +117,9 @@ JSON.parse(Buffer.from(payload, 'base64url').toString()); // { sub: '42', role: 
 | `aud` | Для какого сервиса | Токен, выданный для сервиса A, примут в сервисе B |
 
 ### Грабли: `alg` пишет клиент
+
+📖 [RFC 8725: Perform algorithm verification](https://datatracker.ietf.org/doc/html/rfc8725#section-3.1) · [OWASP: Unsecured JWTs](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#unsecured-jwts) · [Key type confusion](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#key-type-confusion)
+
 Header токена составляет тот, кто токен прислал, поэтому в `alg` можно написать что угодно. Если сервер выбирает способ проверки по этому полю, возможны две атаки.
 
 **`alg: none`.** Атакующий меняет payload на `"role": "admin"`, пишет `"alg": "none"` и убирает подпись. Наивный сервер решает, что проверять нечего, и принимает токен.
@@ -126,6 +146,8 @@ jwt.verify(token, publicKey, {
 Современные библиотеки (`jose`, свежий `jsonwebtoken`) по умолчанию отклоняют `none`, но `algorithms` всё равно указывают явно.
 
 ### Где хранить токен на фронте
+
+📖 [OAuth 2.0 for Browser-Based Applications](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps) · [MDN: Cookie security](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#security)
 
 | Место | Плюс | Минус |
 |---|---|---|

@@ -4,9 +4,13 @@ related: ["[[HTTP-заголовки]]", "[[Сессии и JWT]]", "[[CORS]]", 
 ---
 # Cookies
 
+📖 [MDN: Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) · [RFC 6265](https://datatracker.ietf.org/doc/html/rfc6265)
+
 **Определение.** Кука — запись в браузере. Сервер ставит её заголовком `Set-Cookie`, а браузер **сам** прикладывает её к каждому подходящему запросу. Поэтому куки называют «автоматическими credentials»: на этом держатся и удобство сессий, и CSRF.
 
 ## Атрибуты
+
+📖 [Set-Cookie: attributes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#attributes) · [Security](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#security)
 
 | Атрибут | Что делает |
 |---|---|
@@ -20,12 +24,18 @@ related: ["[[HTTP-заголовки]]", "[[Сессии и JWT]]", "[[CORS]]", 
 | Префиксы `__Host-`, `__Secure-` | Браузер принудительно проверяет `Secure`, `Path=/` и отсутствие `Domain` |
 
 ## Origin и site — разные вещи
+
+📖 [MDN Glossary: Origin](https://developer.mozilla.org/en-US/docs/Glossary/Origin) · [Site](https://developer.mozilla.org/en-US/docs/Glossary/Site)
+
 - **Origin** = схема + хост + порт: `https://app.example.com:443`.
 - **Site** = регистрируемый домен: публичный суффикс плюс одна метка (eTLD+1), например `example.com`.
 
 `app.example.com` и `api.example.com` — один site, но разные origin. Поэтому кука между ними ходит свободно (SameSite не мешает), а CORS всё равно нужен.
 
 ## SameSite: уйдёт ли кука
+
+📖 [Controlling third-party cookies with SameSite](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#controlling_third-party_cookies_with_samesite) · [RFC 6265bis: SameSite](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#name-the-samesite-attribute-2)
+
 «Кросс-сайт» — это запрос со страницы одного site на другой. Сравнивается **site** страницы-инициатора и site адреса запроса, а не origin.
 
 | Запрос | `Lax` | `Strict` | `None` |
@@ -58,6 +68,9 @@ related: ["[[HTTP-заголовки]]", "[[Сессии и JWT]]", "[[CORS]]", 
 - **`Strict` и серверный рендеринг.** Пользователь пришёл по ссылке с чужого сайта, и первый запрос уходит без куки. У приложения с SSR (Next.js, Laravel, Phoenix) он увидит страницу анонима. У SPA с публичной оболочкой этой проблемы нет: оболочке кука не нужна, а следующие `fetch` идут уже с собственной страницы, и кука к ним прикладывается.
 
 ## Какие куки браузер приложит к запросу
+
+📖 [Define where cookies are sent](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#define_where_cookies_are_sent) · [RFC 6265: The Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-5.4)
+
 Браузер проверяет все условия. Если не выполнено хотя бы одно, куки в запросе не будет, и ошибки тоже не будет.
 
 | Условие | Что проверяется |
@@ -69,6 +82,9 @@ related: ["[[HTTP-заголовки]]", "[[Сессии и JWT]]", "[[CORS]]", 
 | `credentials` | Для запроса на другой origin нужны `credentials: 'include'` во `fetch` и CORS с credentials |
 
 ## Domain и Path
+
+📖 [Define where cookies are sent](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#define_where_cookies_are_sent) · [RFC 6265: Domain matching](https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.3) · [Path matching](https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.4)
+
 **Domain.** Указать можно только хост, который ставит куку, или его родительский домен. Сервер на `app.example.com` может поставить `app.example.com` или `example.com`. Соседний `api.example.com`, чужой домен или публичный суффикс (`com`, `co.uk`) браузер отклонит, и кука не появится.
 
 | Как поставлена кука | Куда уйдёт |
@@ -82,12 +98,18 @@ related: ["[[HTTP-заголовки]]", "[[Сессии и JWT]]", "[[CORS]]", 
 **Path** ограничивает куку путём внутри хоста: `Path=/auth/refresh` уходит только на запросы, путь которых начинается с `/auth/refresh`. Это удобство, а не защита: страницы одного origin видят куки друг друга через `document.cookie`, граница безопасности — origin. Без `Path` браузер берёт путь по умолчанию из адреса, где куку поставили, поэтому `Path=/` лучше указывать явно.
 
 ## Префиксы `__Host-` и `__Secure-`
+
+📖 [Cookie prefixes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#cookie_prefixes)
+
 Это правила, которые браузер проверяет при **записи** куки. Если условие не выполнено, `Set-Cookie` молча отклоняется.
 - `__Host-`: есть `Secure`, `Path=/`, нет `Domain`, и `Set-Cookie` пришёл по HTTPS. Кука привязана к точному хосту, и поддомен её не подменит.
 - `__Secure-`: достаточно `Secure` и HTTPS.
 - Префикс и срок жизни не зависят друг от друга. `__Host-sid` без `Max-Age` живёт до закрытия браузера, но защиту префикса сохраняет.
 
 ## Формат Set-Cookie и Cookie
+
+📖 [MDN: Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) · [MDN: Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cookie) · [RFC 6265: Set-Cookie syntax](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1)
+
 Сначала пара `имя=значение`, дальше атрибуты через `;`:
 
 ```http
@@ -141,6 +163,9 @@ document.cookie = 'theme=dark; Max-Age=31536000; Path=/; SameSite=Lax';
 **Лимит** — около 4 КБ на куку. Кука уходит с каждым подходящим запросом, поэтому большие данные в ней не хранят.
 
 ## Кука и сессия — разные вещи
+
+📖 [OWASP: Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+
 Что лежит в куке, решает приложение: идентификатор сессии (`sid`), язык и тема, согласие на cookies, id посетителя для аналитики, корзина гостя, CSRF-токен. К сессии входа относится только первое.
 
 Слово «сессионная» про куку означает только «без срока»: такая кука без `Expires` и `Max-Age` живёт до закрытия браузера. Постоянная кука (с `Max-Age` или `Expires`) переживает перезапуск браузера. С серверной сессией это не связано, понятия независимы:
