@@ -1,6 +1,6 @@
 ---
 tags: [react-native]
-related: ["[[Routing]]", "[[App Router и Server Components]]", "[[Deep Links]]"]
+related: ["[[Routing]]", "[[Файловые конвенции App Router]]", "[[Proxy (middleware)]]", "[[Deep Links]]"]
 ---
 # Expo Router
 
@@ -444,5 +444,6 @@ it('push кладёт пост в стек и back возвращает', () => 
 
 ## Связи
 - [[Routing]] — общая модель навигации в RN (стек, дерево навигаторов, React Navigation), поверх которой построен Expo Router.
-- [[App Router и Server Components]] — Expo Router перенял файловую модель Next.js: `app/`, layouts, группы, динамические сегменты.
+- [[Файловые конвенции App Router]] — Expo Router перенял файловую модель Next.js: `app/`, layouts, группы, динамические сегменты.
+- [[Proxy (middleware)]] — серверный аналог `+middleware.ts` в Next.js: тоже выполняется до рендера и не влияет на клиентскую навигацию.
 - [[Deep Links]] — входящие URL сопоставляются с файлами `app/`; там схемы, universal links, `+native-intent` и безопасность.

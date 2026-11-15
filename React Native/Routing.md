@@ -1,6 +1,6 @@
 ---
 tags: [react-native]
-related: ["[[Expo Router]]", "[[Deep Links]]"]
+related: ["[[Expo Router]]", "[[Deep Links]]", "[[Монтирование при навигации в Next.js]]"]
 ---
 # Routing
 
@@ -39,3 +39,4 @@ related: ["[[Expo Router]]", "[[Deep Links]]"]
 ## Связи
 - [[Expo Router]] — файловый роутер, который строит дерево навигаторов React Navigation из папки `app/`; там конвенции, методы `router`, модалки, защита и тесты.
 - [[Deep Links]] — в React Navigation диплинки требуют ручного `linking`-конфига; в Expo Router каждый экран достижим по ссылке сам.
+- [[Монтирование при навигации в Next.js]] — та же задача в вебе: там уходящая страница размонтируется или прячется через `<Activity>`, а не остаётся под верхним экраном.

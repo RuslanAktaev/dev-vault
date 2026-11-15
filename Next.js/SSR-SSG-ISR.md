@@ -1,6 +1,6 @@
 ---
 tags: [nextjs]
-related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[CDN]]"]
+related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[Рендеринг в App Router]]", "[[Кеширование в Next.js]]", "[[CDN]]"]
 ---
 # SSR / SSG / ISR
 
@@ -26,7 +26,7 @@ related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[CDN]]"]
 📖 [App Router: Caching and revalidating](https://nextjs.org/docs/app/getting-started/caching-and-revalidating) · [Pages Router: Rendering](https://nextjs.org/docs/pages/building-your-application/rendering)
 
 - **Pages**: явные функции — `getStaticProps` (+ `revalidate` → ISR), `getServerSideProps` (SSR), `getStaticPaths`.
-- **App Router**: стратегия **выводится** из того, как ты получаешь данные. Маршрут статический по умолчанию и становится динамическим при использовании `cookies()`, `headers()`, `searchParams`, некэшируемого `fetch`. Настройки: `export const revalidate`, `dynamic`, `fetch(url, { next: { revalidate, tags } })`. Модель кэширования менялась от версии к версии (в Next 15 `fetch` по умолчанию больше не кэшируется), поэтому поведение надо сверять с версией проекта.
+- **App Router**: стратегия **выводится** из того, как ты получаешь данные. Маршрут статический по умолчанию и становится динамическим при использовании `cookies()`, `headers()`, `searchParams`, некэшируемого `fetch`. Настройки: `export const revalidate`, `dynamic`, `fetch(url, { next: { revalidate, tags } })`. Модель кэширования менялась от версии к версии (в Next 15 `fetch` по умолчанию больше не кэшируется), поэтому поведение надо сверять с версией проекта. Подробно — в [[Рендеринг в App Router]] и [[Кеширование в Next.js]].
 
 ## Частые ошибки понимания
 - SSR = «без JS на клиенте». Нет: HTML с сервера всё равно гидрируется.
@@ -37,4 +37,6 @@ related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[CDN]]"]
 ## Связи
 - [[Rehydration]] — любой серверный HTML затем гидрируется на клиенте.
 - [[App Router и Server Components]] — в App Router стратегия рендеринга определяется серверными компонентами и их кэшированием.
+- [[Рендеринг в App Router]] — как App Router сам выбирает статику или динамику, `generateStaticParams`, стриминг и PPR.
+- [[Кеширование в Next.js]] — уровни кеша, `revalidate`, теги и ручная инвалидация, на которых держится ISR.
 - [[CDN]] — ISR превращается в `s-maxage` + `stale-while-revalidate`, которые исполняет CDN перед Next.js.
