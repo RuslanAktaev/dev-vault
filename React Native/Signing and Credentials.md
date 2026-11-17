@@ -1,12 +1,18 @@
 ---
 tags: [react-native]
-related: ["[[Deep Links]]"]
+related: ["[[Deep Links]]", "[[Ключи, подписи и сертификаты]]"]
 ---
 # Signing and Credentials
 
 📖 [EAS: App credentials](https://docs.expo.dev/app-signing/app-credentials/) · [Managed credentials](https://docs.expo.dev/app-signing/managed-credentials/)
 
 Сертификаты и ключи, без которых приложение нельзя собрать и опубликовать: Android, iOS и то, как этим управляет **EAS** (Expo Application Services).
+
+## Основа
+
+Подпись строится на паре ключей: приватный подписывает, публичный в сертификате проверяет. Что такое пара, подпись, сертификат, CSR и где всё это хранится (keystore, Keychain, `.p12`, `.pem`), разобрано в [[Ключи, подписи и сертификаты]]. Ниже только то, что специфично для платформ.
+
+На Android сертификат **самоподписанный**: удостоверяющего центра нет, важно только, что ключ тот же, что и в прошлой версии. На iOS сертификат подписывает Apple, поэтому цепочка доходит до Apple Root CA.
 
 ## Android
 
@@ -16,18 +22,55 @@ related: ["[[Deep Links]]"]
 
 | Сущность | Что это | Кто создаёт и хранит | Где смотреть | Срок |
 |---|---|---|---|---|
-| **Upload key** | подписывает AAB перед отправкой в Play | разработчик или EAS (`eas credentials`), на приложение | EAS / локальный keystore | бессрочно, при утере сбрасывается через форму Google |
-| **App signing key** | ключ, которым **Google на своей стороне** пересобирает и подписывает финальный APK для пользователей | целиком Google: генерируется сам при подключении Play App Signing | только отпечатки SHA-1/SHA-256: Play Console → Release → Setup → App integrity | бессрочно |
+| **Upload key** | подписывает AAB перед отправкой в Play | разработчик (`keytool`) или EAS при первом `eas build`, на приложение | EAS / локальный keystore | срок задаётся при создании (Google советует от 25 лет), при утере сбрасывается через Play Console |
+| **App signing key** | ключ, которым **Google на своей стороне** пересобирает и подписывает финальный APK для пользователей | по умолчанию генерирует Google при первом релизе; можно загрузить свой | у Google, разработчику видны только отпечатки SHA-1/SHA-256: Play Console → Release → Setup → App integrity | на всю жизнь приложения |
+| **Debug key** | подписывает debug-сборки | генерируется автоматически | `~/.android/debug.keystore`, в RN-проекте — `android/app/debug.keystore` | 30 лет |
 | **Service Account Key** (`.json`) | доступ к Google Play Developer API | создаётся в Google Cloud Console, права выдаются в Play Console → Users and permissions | EAS (уровень аккаунта) | бессрочно |
 
 **Правило:** ключей подписи на Android всего два — upload и app signing, причём второй разработчик никогда не видит. Service account — это не про подпись билда, а про API-доступ к консоли, и нужен **только для автоматизации** (`eas submit`, fastlane, CI). При ручной загрузке AAB через UI Play Console он не нужен вообще.
+
+### Откуда берутся ключи
+
+📖 [Generate an upload key](https://developer.android.com/studio/publish/app-signing#generate-key) · [Debug mode](https://developer.android.com/studio/publish/app-signing#debug-mode) · [Reset upload key](https://developer.android.com/studio/publish/app-signing#reset_upload_key) · [EAS: Android credentials](https://docs.expo.dev/app-signing/app-credentials/#android)
+
+Ключи на Android никто не выдаёт: пару генерирует тот, кто будет подписывать. Она хранится в **keystore** (`.jks` / `.keystore`). Это файл-контейнер под паролем, и отдельно от него ключа нет:
+
+```
+upload.keystore                  ← файл, пароль хранилища
+└── запись с alias "upload"      ← свой пароль ключа
+    ├── приватный ключ
+    └── сертификат: публичный ключ этой же пары + владелец + срок,
+                    подписан этим же приватным ключом (самоподписанный)
+```
+
+`keytool -genkeypair` создаёт всю запись разом: пару и сертификат к ней. Отсюда и названия: в upload keystore лежит **upload certificate**, а у Google — **app signing certificate**. Их SHA-отпечатки и показывает Play Console → App integrity.
+
+- **Debug key.** Его создаёт Android SDK при первой debug-сборке. Пароли стандартные (`android`), поэтому debug keystore не секрет: его можно коммитить. Шаблон React Native так и делает, кладя `android/app/debug.keystore`. Подходит только для разработки, Play такие сборки не примет.
+- **Upload key** создаётся одним из двух способов:
+  - **сами**, командой из JDK:
+    ```bash
+    keytool -genkeypair -v -storetype PKCS12 -keystore upload.keystore \
+      -alias upload -keyalg RSA -keysize 2048 -validity 10000
+    ```
+    Команда спросит пароль и данные для сертификата. Путь, пароли и alias потом передают в Gradle (`signingConfigs`) или в EAS;
+  - **через EAS.** При первом `eas build -p android` EAS предлагает сгенерировать keystore, хранит его у себя и подписывает им каждую сборку. Скачать keystore с паролями: `eas credentials` → Android → `credentials.json` → Download.
+- **App signing key** при первом релизе в Play по умолчанию генерирует Google («Google is protecting your app signing key»), и он не покидает Google. Свой ключ загружают, если приложение уже публиковалось им до Play App Signing.
+
+**Что будет при утере ключа:**
+
+| Потеряли | Последствие |
+|---|---|
+| upload key | не страшно: Play Console → App integrity → запрос на сброс upload key, отправляете сертификат новой пары (`.pem`) |
+| ключ, которым подписаны APK вне Play (раздача `.apk` напрямую, другие сторы) | обновить приложение у пользователей невозможно: Android не поставит версию с другим сертификатом поверх старой |
+
+Release keystore в репозиторий не коммитят. Его хранят в EAS, в секретах CI или в менеджере паролей.
 
 ### Что на выходе: подпись APK / AAB
 
 📖 [Android App Bundles](https://developer.android.com/guide/app-bundle) · [Certificates and keystores](https://developer.android.com/studio/publish/app-signing#certificates-keystores)
 
 - **Исходник:** `android/app/src/main/AndroidManifest.xml` (Expo генерирует из `app.json`). Там package name, permissions, `intent-filter` для диплинков и App Links (`autoVerify="true"`). В сборке манифест хранится в бинарном XML.
-- **Подпись APK** (APK Signature Scheme v2/v3): отдельный блок внутри zip, перед central directory. В нём хэши всего содержимого архива, подпись **ключом подписи** и сертификат с публичным ключом. Поменял любой байт — подпись не сходится.
+- **Подпись APK** (APK Signature Scheme v2/v3): отдельный блок внутри zip, перед central directory. В нём хэши всего содержимого архива, подпись этих хэшей **приватным ключом** (upload, app signing или debug — смотря кто подписывал) и сертификат с **публичным** ключом, которым подпись проверяют. Поменял любой байт — подпись не сходится.
 - **С Play App Signing:** ты загружаешь `.aab`, подписанный **upload key**. Google проверяет, что загрузил ты, генерирует из AAB APK под устройства и подписывает их **app signing key**, который хранится у Google. На телефоны пользователей попадает подпись Google-ключом.
 - **Аналога entitlements и provisioning profile нет.** Всё, что приложение «заявляет», лежит в манифесте, а манифест защищён общей подписью APK.
 - **App Links:** при установке Android сам (без посредника) скачивает `https://домен/.well-known/assetlinks.json` для каждого хоста из `intent-filter` с `autoVerify` и сверяет `package_name` + `sha256_cert_fingerprints` с сертификатом установленного APK. Поэтому в `assetlinks.json` нужен SHA-256 **app signing key** (Play Console → App integrity), а не upload key.
@@ -182,6 +225,8 @@ security cms -D -i Payload/MyApp.app/embedded.mobileprovision   # профиль
 
 ## Частые ошибки понимания
 - «App signing key — альтернативный способ публикации». Нет: это следующий шаг после upload key. Разработчик подписывает upload-ключом, Google перевыпускает подпись своим.
+- Ждать, что Android-ключ кто-то выдаст. Пару генерирует сам подписывающий (вы, EAS или Google), а сертификат самоподписанный.
+- Коммитить release keystore. В репозиторий можно класть только debug keystore.
 - Заводить service account ради ручной публикации. Он нужен только для CI и `eas submit`.
 - Считать, что `eas build` публикует приложение. Он только собирает.
 - Путать capabilities с runtime-разрешениями и искать чекбокс «доступ к камере» на портале Apple.
@@ -196,3 +241,4 @@ security cms -D -i Payload/MyApp.app/embedded.mobileprovision   # профиль
 
 ## Связи
 - [[Deep Links]] — universal links требуют entitlement и capability Associated Domains, то есть упираются в подпись и provisioning profile; App Links сверяются с SHA-256 ключа Play App Signing.
+- [[Ключи, подписи и сертификаты]] — основа: пара ключей, подпись, сертификат, CSR, форматы хранилищ.
