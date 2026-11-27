@@ -1,6 +1,6 @@
 ---
 tags: [clean-architecture]
-related: ["[[SOLID]]", "[[Component Cohesion]]", "[[Component Coupling]]", "[[Packaging Strategies]]", "[[RTK Query]]"]
+related: ["[[SOLID]]", "[[Component Cohesion]]", "[[Component Coupling]]", "[[Packaging Strategies]]", "[[RTK Query]]", "[[Резолвинг пакетов и package.json]]"]
 ---
 # Nx монорепа
 
@@ -40,3 +40,4 @@ related: ["[[SOLID]]", "[[Component Cohesion]]", "[[Component Coupling]]", "[[Pa
 - [[Component Coupling]] — направление зависимостей и запрет циклов.
 - [[Packaging Strategies]] — library types как стратегия упаковки с принудительной видимостью.
 - [[RTK Query]] — типичное содержимое `data-access`-библиотеки.
+- [[Резолвинг пакетов и package.json]] — алиасы `@myorg/...` резолвятся через `paths` в `tsconfig.base.json` и отдельно в бандлере.

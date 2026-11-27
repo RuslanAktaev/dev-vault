@@ -1,6 +1,6 @@
 ---
 tags: [javascript]
-related: ["[[Типы]]", "[[Функции и execution context]]"]
+related: ["[[Типы]]", "[[Функции и execution context]]", "[[Промисы]]"]
 ---
 # Symbol и итераторы
 
@@ -60,3 +60,4 @@ function* outer() {
 ## Связи
 - [[Типы]] — `symbol` — один из семи примитивов.
 - [[Функции и execution context]] — генератор приостанавливает свой контекст на `yield` и возвращает его на стек при `next()`.
+- [[Промисы]] — промис даёт одно значение, для потока значений — async iterator и `for await...of`.

@@ -1,6 +1,6 @@
 ---
 tags: [javascript]
-related: ["[[Функции и execution context]]", "[[RTK Query]]", "[[Rehydration]]", "[[New Architecture]]", "[[setState и хуки]]"]
+related: ["[[Функции и execution context]]", "[[RTK Query]]", "[[Rehydration]]", "[[New Architecture]]", "[[setState и хуки]]", "[[Промисы]]"]
 ---
 # Event Loop
 
@@ -72,3 +72,4 @@ try { await fails(); } catch {}    // поймает
 - [[Rehydration]] — восстановление стора из хранилища асинхронно, первый рендер происходит раньше.
 - [[New Architecture]] — старый Bridge — асинхронная очередь сообщений между потоками. JSI позволяет синхронный вызов прямо из стека.
 - [[setState и хуки]] — React планирует render микрозадачей после клика и макрозадачей через Scheduler для остального.
+- [[Промисы]] — API промисов: состояния, цепочки, комбинаторы, async/await.

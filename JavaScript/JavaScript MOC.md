@@ -4,7 +4,7 @@ related: []
 ---
 # JavaScript MOC
 
-Порядок чтения: типы → контекст → замыкания → this → прототипы → асинхронность → Symbol и итераторы.
+Порядок чтения: типы → контекст → замыкания → this → прототипы → Event Loop → промисы → Symbol и итераторы → модули.
 
 - [[Типы]] — 8 типов, `NaN`, `typeof null`, приведение `null`/`undefined`, bigint.
 - [[Функции и execution context]] — call stack, две фазы контекста, hoisting и TDZ, виды функций.
@@ -12,4 +12,6 @@ related: []
 - [[This binding]] — 4 правила привязки, `bind` против `call`, что делает `new`, стрелочные функции, `this` верхнего уровня по средам.
 - [[Прототипы]] — `[[Prototype]]`, `__proto__` и `prototype`, цепочка и поиск, мутация против переприсваивания, связь с `class`.
 - [[Event Loop]] — задачи, микрозадачи, рендер, порядок выполнения, синхронный executor и `async` до `await`, отличия Node.
+- [[Промисы]] — состояния и executor, then/catch/finally, fetch и `res.ok`, async/await, комбинаторы `all`/`allSettled`/`race`/`any`, задачи к собесу.
 - [[Symbol и итераторы]] — уникальные символы и реестр, протокол итерации, генераторы, `yield*`.
+- [[Модули]] — классический скрипт и модуль, CommonJS и ESM, live bindings, как Node выбирает формат, CJS через бандлер, tree-shaking и barrel-файлы.

@@ -1,6 +1,6 @@
 ---
 tags: [javascript]
-related: ["[[Функции и execution context]]", "[[Closures]]", "[[Прототипы]]"]
+related: ["[[Функции и execution context]]", "[[Closures]]", "[[Прототипы]]", "[[Модули]]"]
 ---
 # This binding
 
@@ -99,3 +99,4 @@ obj.regular(); // [undefined, obj]
 - [[Функции и execution context]] — `this` — часть execution context, он задаётся при создании контекста вызова.
 - [[Closures]] — стрелочные функции «замыкают» `this` так же, как переменные.
 - [[Прототипы]] — `new` ставит `[[Prototype]]` экземпляра в `F.prototype`. Методы класса лежат на прототипе, поэтому теряют `this` в колбэке.
+- [[Модули]] — формат файла (ESM, CommonJS, классический скрипт) задаёт `this` верхнего уровня.
