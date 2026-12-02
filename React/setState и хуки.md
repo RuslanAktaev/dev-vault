@@ -1,6 +1,6 @@
 ---
 tags: [react]
-related: ["[[Fiber и реконсиляция]]", "[[Closures]]", "[[Event Loop]]", "[[Fabric]]"]
+related: ["[[Fiber и реконсиляция]]", "[[Closures]]", "[[Event Loop]]", "[[Fabric]]", "[[Reanimated]]"]
 ---
 # setState и хуки
 
@@ -64,3 +64,4 @@ setCount(c => c + 1); // апдейтер получает актуальное 
 - [[Closures]] — `count` внутри рендера — значение, захваченное замыканием. Stale closure в эффектах.
 - [[Event Loop]] — render после клика идёт микрозадачей, после таймера — макрозадачей через Scheduler.
 - [[Fabric]] — в React Native цепочка от `setState` продолжается через JSI в Shadow Tree.
+- [[Reanimated]] — shared value в отличие от `useState` не вызывает ререндер.

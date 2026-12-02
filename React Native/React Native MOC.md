@@ -10,7 +10,9 @@ related: []
 - [[JSI]] — C++ API встраивания движка, что RN регистрирует при старте, цепочка JS → C++ → Swift/Kotlin.
 - [[TurboModules и Codegen]] — стандарт нативных модулей, спек и граница JS ↔ натив, как работает Codegen и что он генерирует.
 - [[Hermes]] — движок по умолчанию: AOT-байткод, бандл и OTA, Hermes V1.
-- [[Fabric]] — рендерер: хост-операции, иммутабельное Shadow Tree, зачем diff, Yoga до mount, от `setState` до экрана, кастомная нативная вьюха.
+- [[Fabric]] — рендерер: хост-операции, иммутабельное Shadow Tree, зачем diff, Yoga до mount, пример «что копируется на render и commit», от `setState` до экрана, кастомная нативная вьюха.
+- [[Потоки и ворклеты]] — UI и JS-потоки, что на каком потоке, что зависает при занятом потоке, рантаймы, ворклеты, shared value, `scheduleOnRN`/`scheduleOnUI`.
+- [[Reanimated]] — shared value + `useAnimatedStyle` + `Animated.View`, функции анимации, `interpolate`, жесты Gesture Handler 3, скролл, layout- и CSS-переходы, производительность.
 - [[Виртуализированные списки]] — FlatList, FlashList (recycling, `getItemType`, v2), LegendList, подгрузка, что когда выбирать.
 - [[Routing]] — React Navigation (stack / tabs / вложенность), жизненный цикл экранов в стеке.
 - [[Signing and Credentials]] — сертификаты и ключи Android / iOS, разделение eas build и eas submit, что где лежит в EAS.

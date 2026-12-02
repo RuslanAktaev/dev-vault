@@ -1,6 +1,6 @@
 ---
 tags: [javascript]
-related: ["[[Функции и execution context]]", "[[RTK Query]]", "[[Rehydration]]", "[[New Architecture]]", "[[setState и хуки]]", "[[Промисы]]"]
+related: ["[[Функции и execution context]]", "[[RTK Query]]", "[[Rehydration]]", "[[New Architecture]]", "[[setState и хуки]]", "[[Промисы]]", "[[Потоки и ворклеты]]"]
 ---
 # Event Loop
 
@@ -73,3 +73,4 @@ try { await fails(); } catch {}    // поймает
 - [[New Architecture]] — старый Bridge — асинхронная очередь сообщений между потоками. JSI позволяет синхронный вызов прямо из стека.
 - [[setState и хуки]] — React планирует render микрозадачей после клика и макрозадачей через Scheduler для остального.
 - [[Промисы]] — API промисов: состояния, цепочки, комбинаторы, async/await.
+- [[Потоки и ворклеты]] — в RN тот же принцип очереди: занятый JS-поток задерживает обработчики, но не нативный скролл.

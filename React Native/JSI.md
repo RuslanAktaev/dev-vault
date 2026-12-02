@@ -1,6 +1,6 @@
 ---
 tags: [react-native]
-related: ["[[New Architecture]]", "[[Hermes]]", "[[TurboModules и Codegen]]", "[[Fabric]]"]
+related: ["[[New Architecture]]", "[[Hermes]]", "[[TurboModules и Codegen]]", "[[Fabric]]", "[[Потоки и ворклеты]]"]
 ---
 # JSI
 
@@ -66,3 +66,4 @@ JS (Hermes) ⇄ JSI ⇄ C++ ⇄ Obj-C++ (iOS) / JNI (Android) ⇄ Swift / Kotlin
 - [[Hermes]] — `HermesRuntime` реализует `jsi::Runtime`.
 - [[TurboModules и Codegen]] — модули регистрируются через JSI-прокси, сгенерированный C++ принимает и возвращает `jsi::Value`.
 - [[Fabric]] — JS-рендерер вызывает C++ UIManager через JSI и держит узлы как ссылки на C++-объекты.
+- [[Потоки и ворклеты]] — C++, вызванный через JSI, выполняется на JS-потоке: commit и Yoga его занимают.
