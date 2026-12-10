@@ -1,6 +1,6 @@
 ---
 tags: [typescript]
-related: ["[[Модули в TypeScript]]", "[[declare module и .d.ts]]"]
+related: ["[[Модули в TypeScript]]", "[[declare module и .d.ts]]", "[[type и interface]]"]
 ---
 # Declarations
 
@@ -141,3 +141,4 @@ declare namespace MyPlugin {
 ## Связи
 - [[Модули в TypeScript]] — script или module определяет скоуп, а значит, сольются ли объявления.
 - [[declare module и .d.ts]] — augmentation и `declare global` — это declaration merging с чужим модулем или глобальным скоупом.
+- [[type и interface]] — когда брать `interface`, а когда `type`; слияние — главное отличие.

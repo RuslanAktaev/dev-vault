@@ -1,6 +1,6 @@
 ---
 tags: [react-native]
-related: ["[[Expo Router]]", "[[Routing]]", "[[Signing and Credentials]]"]
+related: ["[[Expo Router]]", "[[Routing]]", "[[Signing and Credentials]]", "[[Xcode и adb]]"]
 ---
 # Deep Links
 
@@ -376,3 +376,4 @@ router.replace(safeNext);
 - [[Expo Router]] — сопоставляет входящий URL с файлами в `app/`; `anchor`, `Protected`, `+native-intent` и статические `redirects` определяют, что откроется.
 - [[Routing]] — в голом React Navigation диплинки требуют ручного `linking`-конфига, и недостижимо всё, что в нём не перечислено.
 - [[Signing and Credentials]] — universal links работают только через entitlement Associated Domains, capability в App ID и перевыпущенный profile; App Links на Android сверяются с SHA-256 ключа Play App Signing.
+- [[Xcode и adb]] — `xcrun simctl openurl` и `adb shell am start -d` открывают ссылку на симуляторе или устройстве.

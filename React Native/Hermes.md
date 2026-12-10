@@ -1,6 +1,6 @@
 ---
 tags: [react-native]
-related: ["[[New Architecture]]", "[[JSI]]", "[[Потоки и ворклеты]]"]
+related: ["[[New Architecture]]", "[[JSI]]", "[[Потоки и ворклеты]]", "[[Холодный старт]]"]
 ---
 # Hermes
 
@@ -66,3 +66,4 @@ React Native DevTools и Hermes sampling profiler.
 - [[New Architecture]] — Hermes называют рядом с новой архитектурой, но формально это отдельная часть.
 - [[JSI]] — Hermes реализует `jsi::Runtime`, через JSI RN добавляет в движок нативные функции.
 - [[Потоки и ворклеты]] — Hermes выполняет и основной RN Runtime на JS-потоке, и UI Runtime ворклетов.
+- [[Холодный старт]] — байткод снимает парсинг бандла с этапа запуска.

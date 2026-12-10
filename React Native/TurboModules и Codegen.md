@@ -1,6 +1,6 @@
 ---
 tags: [react-native]
-related: ["[[New Architecture]]", "[[JSI]]", "[[Fabric]]"]
+related: ["[[New Architecture]]", "[[JSI]]", "[[Fabric]]", "[[Холодный старт]]"]
 ---
 # TurboModules и Codegen
 
@@ -47,6 +47,25 @@ export default TurboModuleRegistry.getEnforcing<Spec>('NativeLocalStorage');
 
 Регистрация по имени: `TurboModuleRegistry.get` (вернёт `null`, если модуля нет) или `getEnforcing` (бросит ошибку).
 
+## Синхронные и асинхронные методы
+
+📖 [Turbo Native Modules: Android](https://reactnative.dev/docs/turbo-native-modules-android)
+
+- Метод, который возвращает значение (`getItem(): string | null`), **синхронный**: JS ждёт ответа через JSI, и пока метод не вернулся, JS-поток занят (не идут рендер, обработчики, таймеры). Годится только для мгновенной работы, например чтения из памяти.
+- Сеть, диск, картинки — метод возвращает `Promise`. Нативный метод получает объект `promise`, **сам** уводит работу в фоновый поток и возвращается. Сам по себе Promise работу в фон не переносит.
+- Фон: Android — `thread {}` или корутины с `Dispatchers.IO`; iOS — `DispatchQueue.global().async`. По окончании — `promise.resolve(...)` / `reject(...)`, код после `await` выполнится на JS-потоке, когда тот освободится.
+
+```kotlin
+fun download(url: String, promise: Promise) {  // схематично: сигнатуру генерирует Codegen
+  thread {
+    val data = ...               // тяжёлая работа в фоне
+    promise.resolve(data)
+  }
+}
+```
+
+Нативный код не доставить OTA-обновлением, нужна новая сборка. В Expo-проектах свой модуль часто пишут через Expo Modules API.
+
 ## Модули на C++
 
 📖 [Pure C++ modules](https://reactnative.dev/docs/the-new-architecture/pure-cxx-modules) · [Custom C++ types](https://reactnative.dev/docs/the-new-architecture/custom-cxx-types)
@@ -86,9 +105,11 @@ export default TurboModuleRegistry.getEnforcing<Spec>('NativeLocalStorage');
 - **«Codegen пишет нативный код за меня».** Только обвязку и интерфейсы. Реализацию пишет разработчик.
 - **«Сгенерированный код надо коммитить».** Он пересоздаётся при сборке.
 - **«Через спек видно всё нативное».** Только публичный контракт, внутренности остаются обычным нативным кодом.
+- **«Метод с Promise сам работает в фоне».** Фоновый поток запускает нативный код, иначе работа идёт на потоке вызова.
 - **«Раз вызовы дешёвые, можно дёргать натив часто».** Граница всё равно стоит конвертации, лучше крупные операции.
 
 ## Связи
 - [[New Architecture]] — TurboModules и Codegen — две из частей новой архитектуры.
 - [[JSI]] — модули доступны через JSI-прокси, сгенерированный C++ работает с `jsi::Value`.
 - [[Fabric]] — Codegen генерирует C++-часть для кастомных нативных вьюх.
+- [[Холодный старт]] — модули создаются при первом обращении, поэтому на старте меньше работы.

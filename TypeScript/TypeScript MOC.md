@@ -4,6 +4,23 @@ related: []
 ---
 # TypeScript MOC
 
+Две части: система типов (для собеса, от частых тем к редким) и модули.
+
+## Типы
+
+- [[Сужение типов]] — `typeof`, `instanceof`, `in`, discriminated union, `x is Foo`, исчерпанность через `never`.
+- [[Generics]] — параметр типа, `extends` как ограничение формы, значения по умолчанию, `K extends keyof T`.
+- [[keyof, typeof и indexed access]] — union ключей, тип значения, `T[K]`, `T[number]`.
+- [[Mapped types и utility types]] — index signature против mapped type, модификаторы, key remapping, `Partial` / `Pick` / `Omit` изнутри.
+- [[as const и satisfies]] — проверка против типа результата, union из массива, `as const satisfies`.
+- [[Conditional types и infer]] — `infer`, `ReturnType` / `Awaited`, распределение по union и как его отключить.
+- [[Template literal types]] — перемножение union, `Capitalize`, геттеры через `as`, разбор строки через `infer`.
+- [[Структурная типизация и вариантность]] — проверка лишних полей, branded types, ко-, контра- и инвариантность, метод против свойства-функции.
+- [[any, unknown и never]] — крайние точки иерархии, где встречается `never`, `as` и `as unknown as T`.
+- [[type и interface]] — union и intersection, конфликт полей, `extends` против `&`, что выбрать.
+
+## Модули
+
 Порядок чтения: модули в TS → declarations → declare module и .d.ts → резолвинг пакетов. Перед этим — [[Модули]] из JavaScript.
 
 - [[Модули в TypeScript]] — script и module, что не делает файл модулем, типы и рантайм как две системы, Program и `include`, tsconfig для бандлера и для Node.
