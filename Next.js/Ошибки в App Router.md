@@ -1,6 +1,6 @@
 ---
 tags: [nextjs]
-related: ["[[Файловые конвенции App Router]]", "[[Server Actions]]"]
+related: ["[[Файловые конвенции App Router]]", "[[Server Actions]]", "[[Error Boundaries]]"]
 ---
 # Ошибки в App Router
 
@@ -92,3 +92,4 @@ export default function Error({
 ## Связи
 - [[Файловые конвенции App Router]] — порядок вложенности `layout` → `error` объясняет, что граница ловит.
 - [[Server Actions]] — ожидаемые ошибки форм возвращаются из действия значением.
+- [[Error Boundaries]] — что граница ошибок в React ловит и не ловит, почему только класс.

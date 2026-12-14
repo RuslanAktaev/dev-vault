@@ -1,12 +1,14 @@
 ---
 tags: [nextjs]
-related: ["[[App Router и Server Components]]", "[[Кеширование в Next.js]]", "[[Ошибки в App Router]]"]
+related: ["[[App Router и Server Components]]", "[[Кеширование в Next.js]]", "[[Ошибки в App Router]]", "[[Actions и оптимистичный UI]]"]
 ---
 # Server Actions
 
-📖 [Mutating data](https://nextjs.org/docs/app/getting-started/mutating-data) · [use server](https://nextjs.org/docs/app/api-reference/directives/use-server) · [Forms guide](https://nextjs.org/docs/app/guides/forms)
+📖 [Mutating data](https://nextjs.org/docs/app/getting-started/mutating-data) · [use server](https://nextjs.org/docs/app/api-reference/directives/use-server) · [Forms guide](https://nextjs.org/docs/app/guides/forms) · [React: Server Functions](https://react.dev/reference/rsc/server-functions)
 
 Server Action — async-функция, которая выполняется на сервере, а вызывается с клиента: из `<form action>`, обработчика или пропа. Объявляется директивой `'use server'`: в начале файла для всех экспортов или в теле одной функции. Это **публичный HTTP-эндпоинт**, а не приватная функция.
+
+Это фича React, а не Next.js: в React 19 они называются Server Functions и работают в любом фреймворке с поддержкой RSC. Next.js их реализует. Предназначены для мутаций, а не для получения данных.
 
 ## Типичный цикл мутации
 
@@ -102,3 +104,4 @@ export function Signup() {
 - [[App Router и Server Components]] — действия — единственные функции, которые можно передать через границу server → client.
 - [[Кеширование в Next.js]] — после мутации вызывают `updateTag`, `revalidateTag` или `revalidatePath`.
 - [[Ошибки в App Router]] — ожидаемые ошибки возвращаются из действия, неперехваченные уходят в `error.tsx`.
+- [[Actions и оптимистичный UI]] — `useActionState` и `useOptimistic` на стороне React, transition и `<form action>`.

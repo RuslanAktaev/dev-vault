@@ -1,6 +1,6 @@
 ---
 tags: [react]
-related: ["[[Fiber и реконсиляция]]", "[[Closures]]", "[[Event Loop]]", "[[Fabric]]", "[[Reanimated]]", "[[Transitions]]"]
+related: ["[[Fiber и реконсиляция]]", "[[Closures]]", "[[Event Loop]]", "[[Fabric]]", "[[Reanimated]]", "[[Transitions]]", "[[useRef и useReducer]]"]
 ---
 # setState и хуки
 
@@ -92,3 +92,4 @@ fiber.memoizedState = {
 - [[Fabric]] — в React Native цепочка от `setState` продолжается через JSI в Shadow Tree.
 - [[Reanimated]] — shared value в отличие от `useState` не вызывает ререндер.
 - [[Transitions]] — `startTransition` меняет lane, которую получает обновление из `setState`.
+- [[useRef и useReducer]] — когда ref вместо state и когда редьюсер вместо `useState`.

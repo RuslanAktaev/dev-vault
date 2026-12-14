@@ -1,6 +1,6 @@
 ---
 tags: [react]
-related: ["[[New Architecture]]", "[[Rehydration]]", "[[App Router и Server Components]]", "[[Fiber и реконсиляция]]"]
+related: ["[[New Architecture]]", "[[Rehydration]]", "[[App Router и Server Components]]", "[[Fiber и реконсиляция]]", "[[Рендер и key]]"]
 ---
 # Virtual DOM
 
@@ -38,3 +38,4 @@ related: ["[[New Architecture]]", "[[Rehydration]]", "[[App Router и Server Com
 - [[Rehydration]] — при гидрации React строит дерево и «прикрепляет» его к уже готовому HTML вместо создания DOM.
 - [[App Router и Server Components]] — RSC payload — сериализованное дерево элементов, которое клиент reconcile-ит так же.
 - [[Fiber и реконсиляция]] — как идея VDOM реализована: файберы, два дерева, `alternate`, bailout.
+- [[Рендер и key]] — практика key: индекс, случайный key, сброс state через key.
