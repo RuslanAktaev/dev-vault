@@ -8,7 +8,6 @@ related: []
 - [[Fiber и реконсиляция]] — элемент, файбер, реконсилер, рендерер; что хранит файбер, два дерева, ререндер, bailout.
 - [[setState и хуки]] — что делает `setState`, когда выполнится render, батчинг, хуки в `memoizedState`.
 - [[Transitions]] — `startTransition`, `useTransition`, `useDeferredValue`: несрочные обновления, прерываемый render, кто оборачивает за тебя.
-- [[RTK Query]] — серверное состояние: кэш по аргументам, подписки, теги и инвалидация, optimistic updates.
 - [[Rehydration]] — два смысла: гидрация SSR-разметки (и mismatch) и восстановление состояния стора.
 
 ## База к собеседованию
@@ -26,5 +25,12 @@ related: []
 - [[Error Boundaries]] — что ловит и что нет, почему класс.
 - [[Паттерны компонентов]] — HOC, render props, compound components, порталы.
 - [[useSyncExternalStore]] — подписка на внешний стор и браузерный API, правила снимка.
+
+## Состояние и данные
+
+- [[Redux Toolkit]] — что держать в сторе, `createSlice` и Immer, `configureStore` с типами, `useSelector` и `useDispatch`.
+- [[Побочные эффекты в Redux Toolkit]] — `createAsyncThunk`, `extraReducers` и матчеры, listener middleware: кто запускает, кто слушает.
+- [[RTK Query]] — серверное состояние: кэш по аргументам, подписки, теги, когда уходит запрос, ручное обновление кэша.
+- [[TanStack Query]] — ключи и префиксы, `staleTime` и `gcTime`, мутации с откатом, сравнение с RTK Query.
 
 Server Components и Server Actions — в [[App Router и Server Components]] и [[Server Actions]].

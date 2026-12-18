@@ -1,6 +1,6 @@
 ---
 tags: [react]
-related: ["[[Мемоизация и React Compiler]]", "[[Паттерны компонентов]]", "[[useSyncExternalStore]]"]
+related: ["[[Мемоизация и React Compiler]]", "[[Паттерны компонентов]]", "[[useSyncExternalStore]]", "[[Redux Toolkit]]"]
 ---
 # Context
 
@@ -40,3 +40,4 @@ const value = useMemo(() => ({ user, setUser }), [user]);
 - [[Мемоизация и React Compiler]] — `useMemo` для `value`; `memo` от контекста не спасает.
 - [[Паттерны компонентов]] — compound components раздают state потомкам через context.
 - [[useSyncExternalStore]] — внешний стор с подпиской: альтернатива контексту для часто меняющихся данных.
+- [[Redux Toolkit]] — `Provider` Redux тоже передаёт стор через контекст, но компоненты подписываются на выбранный кусок и не перерисовываются все разом.

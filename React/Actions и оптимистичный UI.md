@@ -1,6 +1,6 @@
 ---
 tags: [react]
-related: ["[[Transitions]]", "[[Формы]]", "[[Server Actions]]", "[[RTK Query]]"]
+related: ["[[Transitions]]", "[[Формы]]", "[[Server Actions]]", "[[RTK Query]]", "[[TanStack Query]]"]
 ---
 # Actions и оптимистичный UI
 
@@ -86,3 +86,4 @@ async function submitAction(formData) {
 - [[Формы]] — `<form action>` и `FormData` вместо controlled-полей.
 - [[Server Actions]] — action формы часто серверная функция, ожидаемые ошибки она возвращает в `state`.
 - [[RTK Query]] — оптимистичные обновления на уровне кэша запросов.
+- [[TanStack Query]] — оптимистичное обновление в кэше запросов через `onMutate` с откатом в `onError`.
