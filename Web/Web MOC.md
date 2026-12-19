@@ -27,6 +27,7 @@ related: []
 - [[CSRF]] — атака по шагам, `Domain` против `SameSite`, дыра в `Lax`, CSRF-токен, защита слоями.
 - [[HTTPS за прокси]] — TLS termination, что ломается без `X-Forwarded-Proto`, разбор `X-Forwarded-For`, Nginx/Express/Laravel/Next.js, редирект на прокси, forward proxy, `curl -I`.
 - [[XSS и CSP]] — директивы CSP, nonce, Report-Only, security-заголовки, что от чего защищает.
+- [[FormData, File и Blob]] — FormData и `append`/`set`, Blob и File, `multipart/form-data` и boundary, base64, загрузка файлов в RN и Next.js.
 - [[Отладка веб-запросов]] — чеклист «симптом → куда смотреть».
 
 ## Сокращения

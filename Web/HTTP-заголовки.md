@@ -1,6 +1,6 @@
 ---
 tags: [web]
-related: ["[[Cookies]]", "[[CORS]]", "[[HTTP-кеширование]]", "[[HSTS]]", "[[XSS и CSP]]", "[[HTTPS за прокси]]"]
+related: ["[[Cookies]]", "[[CORS]]", "[[HTTP-кеширование]]", "[[HSTS]]", "[[XSS и CSP]]", "[[HTTPS за прокси]]", "[[FormData, File и Blob]]"]
 ---
 # HTTP-заголовки
 
@@ -51,3 +51,4 @@ related: ["[[Cookies]]", "[[CORS]]", "[[HTTP-кеширование]]", "[[HSTS]
 - [[HSTS]] — `Strict-Transport-Security`: только HTTPS, preload.
 - [[XSS и CSP]] — `Content-Security-Policy` и остальные security-заголовки (`nosniff`, `Referrer-Policy`, `Permissions-Policy`).
 - [[HTTPS за прокси]] — `X-Forwarded-*` подробно: TLS termination, что ломается, `trust proxy`, разбор `X-Forwarded-For`.
+- [[FormData, File и Blob]] — `Content-Type: multipart/form-data; boundary=…`: параметр пишет браузер, поэтому заголовок руками не ставят.

@@ -1,6 +1,6 @@
 ---
 tags: [nextjs]
-related: ["[[App Router и Server Components]]", "[[Кеширование в Next.js]]", "[[Ошибки в App Router]]", "[[Actions и оптимистичный UI]]"]
+related: ["[[App Router и Server Components]]", "[[Кеширование в Next.js]]", "[[Ошибки в App Router]]", "[[Actions и оптимистичный UI]]", "[[FormData, File и Blob]]"]
 ---
 # Server Actions
 
@@ -105,3 +105,4 @@ export function Signup() {
 - [[Кеширование в Next.js]] — после мутации вызывают `updateTag`, `revalidateTag` или `revalidatePath`.
 - [[Ошибки в App Router]] — ожидаемые ошибки возвращаются из действия, неперехваченные уходят в `error.tsx`.
 - [[Actions и оптимистичный UI]] — `useActionState` и `useOptimistic` на стороне React, transition и `<form action>`.
+- [[FormData, File и Blob]] — что лежит в `FormData`, который получает действие из `<form action>`, и как достать файл.
