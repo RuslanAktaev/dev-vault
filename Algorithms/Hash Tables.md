@@ -1,6 +1,6 @@
 ---
 tags: [algorithms]
-related: ["[[Complexity]]", "[[Search]]", "[[Dynamic Programming]]"]
+related: ["[[Complexity]]", "[[Search]]", "[[Dynamic Programming]]", "[[Память и сборка мусора]]"]
 ---
 # Hash Tables
 
@@ -33,3 +33,4 @@ related: ["[[Complexity]]", "[[Search]]", "[[Dynamic Programming]]"]
 - [[Complexity]] — средний, худший и амортизированный случаи.
 - [[Search]] — поиск по ключу за O(1) против бинарного за O(log n).
 - [[Dynamic Programming]] — мемо-кэш по состоянию.
+- [[Память и сборка мусора]] — почему `WeakMap` не мешает сборке: ключ не считается ссылкой для достижимости.

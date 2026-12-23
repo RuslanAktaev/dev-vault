@@ -1,6 +1,6 @@
 ---
 tags: [react]
-related: ["[[Transitions]]", "[[Error Boundaries]]", "[[Холодный старт]]"]
+related: ["[[Transitions]]", "[[Error Boundaries]]", "[[Холодный старт]]", "[[Сборка и транспиляция]]"]
 ---
 # Suspense, lazy и use
 
@@ -47,3 +47,4 @@ related: ["[[Transitions]]", "[[Error Boundaries]]", "[[Холодный ста�
 - [[Transitions]] — обновление в transition не прячет уже показанный контент за fallback.
 - [[Error Boundaries]] — отклонённый промис из `use` и ошибка загрузки `lazy` уходят в границу ошибок.
 - [[Холодный старт]] — в RN `React.lazy` откладывает выполнение модуля, а не загрузку по сети.
+- [[Сборка и транспиляция]] — `import()` в `lazy` — точка разреза для code splitting.

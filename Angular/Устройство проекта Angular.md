@@ -1,6 +1,6 @@
 ---
 tags: [angular]
-related: ["[[Сигналы]]", "[[DI и сервисы]]", "[[SSR-SSG-ISR]]"]
+related: ["[[Сигналы]]", "[[DI и сервисы]]", "[[SSR-SSG-ISR]]", "[[Сборка и транспиляция]]"]
 ---
 # Устройство проекта Angular
 
@@ -86,3 +86,4 @@ export class App {
 - [[Сигналы]] — поле `title = signal(...)` в корневом компоненте, в шаблоне `{{ title() }}`.
 - [[DI и сервисы]] — `providers` в `app.config.ts` — корневой `EnvironmentInjector`.
 - [[SSR-SSG-ISR]] — те же режимы рендеринга в Next.js; в Angular их тоже выбирают по маршрутам.
+- [[Сборка и транспиляция]] — сборка на esbuild, `ng serve` на Vite.

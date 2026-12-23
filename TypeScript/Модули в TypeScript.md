@@ -1,6 +1,6 @@
 ---
 tags: [typescript]
-related: ["[[Модули]]", "[[Declarations]]", "[[declare module и .d.ts]]", "[[Резолвинг пакетов и package.json]]"]
+related: ["[[Модули]]", "[[Declarations]]", "[[declare module и .d.ts]]", "[[Резолвинг пакетов и package.json]]", "[[Сборка и транспиляция]]"]
 ---
 # Модули в TypeScript
 
@@ -186,3 +186,4 @@ npx tsc --noEmit --traceResolution | grep lib # как искался модул
 - [[Declarations]] — script или module решает, сольются ли одноимённые объявления.
 - [[declare module и .d.ts]] — `declare module` в script объявляет модуль, а в module дополняет его. `.d.ts` видны, только если попали в Program.
 - [[Резолвинг пакетов и package.json]] — как TS и бандлер по строке из `import` независимо находят файл с типами и файл с кодом.
+- [[Сборка и транспиляция]] — Babel и бандлеры: типы вырезаются, а не проверяются.

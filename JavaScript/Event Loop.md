@@ -1,6 +1,6 @@
 ---
 tags: [javascript]
-related: ["[[Функции и execution context]]", "[[RTK Query]]", "[[Rehydration]]", "[[New Architecture]]", "[[setState и хуки]]", "[[Промисы]]", "[[Потоки и ворклеты]]"]
+related: ["[[Функции и execution context]]", "[[RTK Query]]", "[[Rehydration]]", "[[New Architecture]]", "[[setState и хуки]]", "[[Промисы]]", "[[Потоки и ворклеты]]", "[[Движки JS и браузера]]", "[[Рендер в браузере]]"]
 ---
 # Event Loop
 
@@ -26,6 +26,11 @@ Promise.resolve().then(() => console.log(3));
 console.log(2);
 // 1 2 3 4
 ```
+
+📖 [MDN: dispatchEvent](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent) · [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+
+- При `el.click()` и `dispatchEvent()` обработчики выполняются синхронно, а не задачей.
+- `requestAnimationFrame` вызывается перед отрисовкой кадра, поэтому его порядок относительно `setTimeout(0)` не гарантирован.
 
 ## Промисы и `async` синхронны до первой паузы
 
@@ -74,3 +79,5 @@ try { await fails(); } catch {}    // поймает
 - [[setState и хуки]] — React планирует render микрозадачей после клика и макрозадачей через Scheduler для остального.
 - [[Промисы]] — API промисов: состояния, цепочки, комбинаторы, async/await.
 - [[Потоки и ворклеты]] — в RN тот же принцип очереди: занятый JS-поток задерживает обработчики, но не нативный скролл.
+- [[Движки JS и браузера]] — очереди и таймеры даёт окружение, а не JS-движок.
+- [[Рендер в браузере]] — что происходит на шаге рендера: layout, paint, composite.

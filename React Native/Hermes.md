@@ -1,12 +1,12 @@
 ---
 tags: [react-native]
-related: ["[[New Architecture]]", "[[JSI]]", "[[Потоки и ворклеты]]", "[[Холодный старт]]"]
+related: ["[[New Architecture]]", "[[JSI]]", "[[Потоки и ворклеты]]", "[[Холодный старт]]", "[[Движки JS и браузера]]", "[[Память и сборка мусора]]", "[[Сборка и транспиляция]]"]
 ---
 # Hermes
 
 📖 [RN: Using Hermes](https://reactnative.dev/docs/hermes) · [Hermes на GitHub](https://github.com/facebook/hermes/blob/main/README.md)
 
-**Определение.** Hermes — JS-движок от Meta, сделанный под React Native. Написан на C++ и используется в RN по умолчанию. Заменил **JavaScriptCore (JSC)**; V8 и SpiderMonkey в RN по умолчанию никогда не стояли. Hermes только исполняет JS приложения: про UI и натив он ничего не знает.
+**Определение.** Hermes — JS-движок от Meta, сделанный под React Native. Написан на C++ и используется в RN по умолчанию с 0.70. Заменил **JavaScriptCore (JSC)**; V8 и SpiderMonkey в RN по умолчанию никогда не стояли. Hermes только исполняет JS приложения: про UI и натив он ничего не знает.
 
 ## Главная идея: AOT вместо JIT
 
@@ -18,12 +18,12 @@ related: ["[[New Architecture]]", "[[JSI]]", "[[Потоки и ворклеты
 
 ## Из чего состоит
 
-📖 [Hermes: Design](https://github.com/facebook/hermes/blob/main/doc/Design.md) · [Glossary: JSI](https://reactnative.dev/architecture/glossary#javascript-interfaces-jsi)
+📖 [Hermes: Design](https://github.com/facebook/hermes/blob/main/doc/Design.md) · [Hermes: Hades GC](https://github.com/meta/hermes/blob/main/doc/Hades.md) · [Glossary: JSI](https://reactnative.dev/architecture/glossary#javascript-interfaces-jsi)
 
 | Часть | Когда работает | Что делает |
 |---|---|---|
 | Компилятор | На сборке | JS → байткод |
-| VM | В рантайме | Исполняет байткод, GC |
+| VM | В рантайме | Исполняет байткод, GC (Hades: два поколения, основная работа в фоновом потоке) |
 | Реализация [[JSI]] | В рантайме | `HermesRuntime` реализует `jsi::Runtime`, через неё RN встраивает движок |
 
 ## Что есть в Hermes «из коробки»
@@ -51,9 +51,9 @@ React Native DevTools и Hermes sampling profiler.
 
 ## Hermes V1
 
-📖 [RN 0.82: Experimental Hermes V1](https://reactnative.dev/blog/2025/10/08/react-native-0.82#experimental-hermes-v1)
+📖 [RN 0.82: Experimental Hermes V1](https://reactnative.dev/blog/2025/10/08/react-native-0.82#experimental-hermes-v1) · [RN 0.84: Hermes V1 by Default](https://reactnative.dev/blog/2026/02/11/react-native-0.84)
 
-Следующее поколение с улучшенными компилятором и VM. В RN 0.82 — экспериментальный opt-in, в 0.83 улучшен. Актуальный статус сверять с release notes.
+Следующее поколение с улучшенными компилятором и VM. В RN 0.82 — экспериментальный opt-in, с RN 0.84 включён по умолчанию.
 
 ## Частые ошибки понимания
 - **«Hermes — часть новой архитектуры».** Это отдельный движок, он работает и со старой архитектурой. Новая архитектура держится на [[JSI]], который движок-независим.
@@ -67,3 +67,6 @@ React Native DevTools и Hermes sampling profiler.
 - [[JSI]] — Hermes реализует `jsi::Runtime`, через JSI RN добавляет в движок нативные функции.
 - [[Потоки и ворклеты]] — Hermes выполняет и основной RN Runtime на JS-потоке, и UI Runtime ворклетов.
 - [[Холодный старт]] — байткод снимает парсинг бандла с этапа запуска.
+- [[Движки JS и браузера]] — Hermes среди других JS-движков; в RN нет движка браузера.
+- [[Память и сборка мусора]] — общие принципы GC, Hades — их реализация в Hermes.
+- [[Сборка и транспиляция]] — Metro собирает бандл, который Hermes компилирует.
