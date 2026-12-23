@@ -1,6 +1,6 @@
 ---
 tags: [nextjs]
-related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[Рендеринг в App Router]]", "[[Кеширование в Next.js]]", "[[CDN]]"]
+related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[Рендеринг в App Router]]", "[[Кеширование в Next.js]]", "[[CDN]]", "[[Устройство проекта Angular]]"]
 ---
 # SSR / SSG / ISR
 
@@ -40,3 +40,4 @@ related: ["[[Rehydration]]", "[[App Router и Server Components]]", "[[Ренд�
 - [[Рендеринг в App Router]] — как App Router сам выбирает статику или динамику, `generateStaticParams`, стриминг и PPR.
 - [[Кеширование в Next.js]] — уровни кеша, `revalidate`, теги и ручная инвалидация, на которых держится ISR.
 - [[CDN]] — ISR превращается в `s-maxage` + `stale-while-revalidate`, которые исполняет CDN перед Next.js.
+- [[Устройство проекта Angular]] — в Angular те же режимы задают по маршрутам через `RenderMode`.
